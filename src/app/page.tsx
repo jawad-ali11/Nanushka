@@ -1,28 +1,35 @@
 import client from "@/contentful";
-import Announcements from "../components/homepage/Announcements";
 import {
-  AnnouncementEntry,
-  AnnouncementSkeleton,
-  NavbarTabsEntry,
-  NavbarTabsSkeleton,
+  BannerEntry,
+  BannerSkeleton,
+  GalleryEntry,
+  GallerySkeleton,
 } from "../types/contentful";
-import Navbar from "../components/homepage/Navbar";
+import Hero from "../components/homepage/Hero";
+import GallerySection from "../components/homepage/GallerySection";
 
 export default async function Home() {
-  const announceRes = await client.getEntries<AnnouncementSkeleton>({
-    content_type: "announcements",
+  
+
+ 
+
+  const bannerRes = await client.getEntries<BannerSkeleton>({
+    content_type: "banner",
   });
 
-  const navRes = await client.getEntries<NavbarTabsSkeleton>({
-    content_type: "headerMenu",
+  const galleryRes = await client.getEntries<GallerySkeleton>({
+    content_type: "gallery",
+    include: 1,
   });
 
-  console.log(navRes.items);
+ 
+
+  // console.log("footer res", bannerRes.items);
 
   return (
     <div>
-      <Announcements title={announceRes.items as AnnouncementEntry[]} />
-      <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
+      <Hero banner={bannerRes.items as BannerEntry[]} />
+      <GallerySection images={galleryRes.items.map((item) => item.fields)} />
     </div>
   );
 }
