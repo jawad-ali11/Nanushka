@@ -5,6 +5,7 @@ import CountrySelect from "../common/CountrySelect";
 import { FooterEntry, SectionEntry } from "@/src/types/contentful";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS } from "@contentful/rich-text-types";
+import Link from "next/link";
 
 type Props = {
   data: FooterEntry[];
@@ -15,7 +16,7 @@ const Footer = ({ data }: Props) => {
   console.log("in Footer data", references[0]);
   return (
     <div className="px-6 pt-32 pb-16 flex gap-4 max-w-[1440px] lg:flex-row flex-col">
-      <div className="w-[412px] lg:w-[437px]">
+      <div className="w-[412px] lg:w-[450px]">
         <div className="flex items-center gap-2 mb-9">
           <p className="text-xs text-[#1e1e20]">Nanushka First Glance</p>
           <IoMdInformationCircle className="text-[#1e1e20] mt-[1px] size-[13.54px]" />
@@ -26,9 +27,16 @@ const Footer = ({ data }: Props) => {
           <p className="text-[11px] text-[#1e1e20]">Ship to:</p>
           <CountrySelect />
         </div>
-        <p className="text-[#1e1e20] text-[10px] pt-28 hidden lg:block">
-          © 2025, Nanushka
-        </p>
+        <div className="text-[#1e1e20] text-[10px] pt-28 hidden  lg:flex">
+          <p> © 2025,</p>
+          <Link href={"/"}>
+            {" "}
+            <p className="pl-1 hover:underline cursor-pointer underline-offset-[3px]">
+              {" "}
+              Nanushka
+            </p>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 w-[1000px]">
@@ -53,9 +61,14 @@ const Footer = ({ data }: Props) => {
         ))}
       </div>
 
-      <p className="text-[#1e1e20] text-[10px] pt-16 block lg:hidden">
-        © 2025, Nanushka
-      </p>
+      <div className="text-[#1e1e20] text-[10px] pt-16 flex gap-1 lg:hidden">
+        <p> © 2025, </p>
+        <Link href={"/"}>
+          <p className="pl-1 hover:underline cursor-pointer underline-offset-[3px]">
+            Nanushka
+          </p>
+        </Link>
+      </div>
     </div>
   );
 };

@@ -1,24 +1,24 @@
-'use client';
+"use client";
 import Input from "@/src/components/common/Input";
 import React from "react";
 import Button from "../../../components/common/Button";
 import { useRouter } from "next/navigation";
 
-export default  function Login() {
+export default function Login() {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push('/account/register')
-  }
+    router.push("/account/register");
+  };
   return (
     <div className="flex justify-center border-b pb-32">
       <div className="pt-16 ">
-        <h3 className="text-[#1e1e20] text-center mb-[20px]">LOGIN</h3>
+        <h3 className="text-[#1e1e20] text-center mb-6">LOGIN</h3>
         <Input
           type={"email"}
           placeholder={"Email"}
           width={"w-[400px]"}
-          padding={"pt-3 pb-[7px]"}
+          padding={"pt-3 pb-3"}
           placeholderSize={"placeholder:text-xs"}
         />
         <Input
@@ -29,7 +29,7 @@ export default  function Login() {
           placeholderSize={"placeholder:text-xs"}
         />
 
-        <p className="underline underline-offset-[3px] text-[11px] w-fit text-[#BBBBBC] pb-10 pt-5 hover:text-[#1e1e20] hover:cursor-pointer">
+        <p className="underline underline-offset-[3px] text-[11px] w-fit text-[#BBBBBC] pb-11 pt-5 hover:text-[#1e1e20] hover:cursor-pointer">
           Forgot your password?
         </p>
 

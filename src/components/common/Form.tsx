@@ -5,14 +5,18 @@ import SelectBox from "./SelectBox";
 const Form = () => {
   return (
     <form>
-      <div className="grid grid-cols-2  gap-y-6   ">
+      <div className="grid grid-cols-2  gap-y-6  w-[312px] ">
         <Input
           placeholder={"First Name*"}
           required={true}
-          width={"w-[193px] lg:w-[249px]"}
+          width={"w-[193px] lg:w-[149px]"}
           padding={"pb-2"}
         />
-        <Input placeholder={"Last Name"} width={"w-[193px]  lg:w-[149px]"} padding={"pb-2"} />
+        <Input
+          placeholder={"Last Name"}
+          width={"w-[193px]  lg:w-[149px]"}
+          padding={"pb-2"}
+        />
         <Input
           placeholder={"Date of Birth"}
           required={true}

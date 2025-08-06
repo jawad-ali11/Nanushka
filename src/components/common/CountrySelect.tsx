@@ -1,51 +1,44 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import rightArrow from '../../assets/rightArrow.svg'
+import React, { useState } from "react";
+import rightArrow from "../../assets/rightArrow.svg";
+import CountryList, { Country } from "country-list-with-dial-code-and-flag";
 import Image from "next/image";
+
 const CountrySelect = () => {
-  const [value, setValue] = useState("");
-  const [options, setOptions] = useState<{ label: string; value: string }[]>(
-    []
-  );
+  const [selectedValue, setSelectedValue] = useState<string>("");
+  const data = CountryList.getAll();
+  console.log(selectedValue);
 
-  useEffect(() => {
-    const fetchOptions = async () => {
-      try {
-        const res = await fetch(
-          "https://valid.layercode.workers.dev/list/countries?format=select&flags=true&value=code"
-        );
-        const data = await res.json();
-        // The API returns data in the format: { countries: [{ label, value, ... }], ... }
-        setOptions(data.countries); // array of countries with label & value
-      } catch (err) {
-        console.error("Failed to fetch options", err);
-      }
-    };
-
-    fetchOptions();
-  }, []);
-
- 
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedValue(e.target.value);
+  };
   return (
-    <div className="flex cursor-pointer">
-    <select
-      value={value}
-      onChange={(e) => setValue(e.target.value)}
-      className={` text-[#1e1e20] w-[55px]
-       text-[11px] hover:underline underline-offset-2 appearance-none outline-none`}
-    >
-      {options.map((item, index) => (
-        <option key={index} value={item.value}>
-          {item.label}
-        </option>
-      ))}
-    </select>
-    <Image
-    src={rightArrow}
-    alt="right arrow"
-    width={6}
-    height={10}
-    />
+    <div className="group  flex gap-1">
+      <select
+        name="countryCode"
+        value={selectedValue}
+        onChange={handleChange}
+        className="appearance-none text-[11px] outline-none w-[90px]   cursor-pointer group-hover:underline underline-offset-[3px]"
+      >
+        {data?.map((country, ind) => (
+          <option
+            key={ind}
+            value={
+              country.name +
+              `(${country.currencyCode} ${country.currencySymbol})`
+            }
+          >
+            {country.currencySymbol} &nbsp; | &nbsp; {country.name}
+          </option>
+        ))}
+      </select>
+      <Image
+        src={rightArrow}
+        alt="right arrow"
+        width={5}
+        height={10}
+        className=""
+      />
     </div>
   );
 };
