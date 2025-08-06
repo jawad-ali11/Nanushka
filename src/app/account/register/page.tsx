@@ -3,6 +3,10 @@ import Input from "@/src/components/common/Input";
 import React from "react";
 import Button from "../../../components/common/Button";
 import { SubmitHandler, useForm } from "react-hook-form";
+import { RiErrorWarningFill } from "react-icons/ri";
+import CountrySelect from "@/src/components/common/CountrySelect";
+import CountryCodeSelect from "@/src/components/common/CountryCodeSelect";
+
 
 type Inputs = {
   firstName: string;
@@ -23,17 +27,31 @@ export default function Register() {
   });
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
-    console.log(data);
   };
+
+ 
   return (
     <div className="flex justify-center border-b pb-32">
       <div className="pt-16 ">
         <h3 className="text-[#1e1e20] text-center mb-[20px]">CREATE ACCOUNT</h3>
+        {(errors.email || errors.password) && (
+          <div>
+            <div className="flex items-center -ml-[3px] gap-[3px]">
+              <RiErrorWarningFill className="size-[14.22px] text-red-500"/>
+              <h2 className="text-[11px]">PLEASE ADJUST THE FOLLOWING:</h2>
+              </div>
+              
+              <ul className="text-[11px] text-[#000000] pt-3 list-disc pl-4 underline underline-offset-[3px] py-5">
+                <li>{errors.email?.message}</li>
+                <li>{errors.password?.message}</li>
+              </ul>
+          </div>
+        )}
         <form onSubmit={handleSubmit(onSubmit)}>
           <Input
             type={"text"}
             placeholder={"First name"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-3 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("firstName")}
@@ -41,7 +59,7 @@ export default function Register() {
           <Input
             type={"text"}
             placeholder={"Last name"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("lastName")}
@@ -49,7 +67,7 @@ export default function Register() {
           <Input
             type={"email"}
             placeholder={"Email"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("email", {
@@ -64,7 +82,7 @@ export default function Register() {
           <Input
             type={"password"}
             placeholder={"Password"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("password", {
@@ -76,21 +94,24 @@ export default function Register() {
             })}
             error={errors.password?.message}
           />
+          <CountryCodeSelect/>
           <Input
             type={"text"}
             placeholder={"Phone number"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("phoneNumber")}
           />
           <Input
             type={"date"}
-            width={"w-[400px]"}
+            width={"w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("date")}
           />
+
+          <Input type="checkbox"/>
 
           <Button
             text={"Create"}

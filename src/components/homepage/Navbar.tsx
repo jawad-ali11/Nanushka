@@ -67,8 +67,8 @@ const Navbar = ({ mainTabs }: Props) => {
             className="cursor-pointer"
           />
         </div>
-        <div className="p-2  lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto lgPlus:h-auto">
-          <Image src={logo} alt="logo" width={150.9} height={60} />
+        <div className="p-2   lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto lgPlus:h-auto">
+         <Link href={'/'}> <Image src={logo} alt="logo" width={150.9} height={60} /></Link> 
         </div>
         <div className="flex  gap-5 -mt-1 lgPlus:pr-6 cursor-pointer">
           <Image
