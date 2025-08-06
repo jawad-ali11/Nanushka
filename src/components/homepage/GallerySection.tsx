@@ -15,14 +15,24 @@ const GallerySection = ({ images }: Props) => {
           .map((image, ind) => (
             <div key={ind} className="">
               <Image
-                src={"https:" + image.fields?.galleryImage?.fields?.file.url}
-                alt={image.fields?.galleryImage?.fields?.file.fileName}
+                src={
+                  typeof image.fields?.galleryImage?.fields?.file?.url === "string"
+                    ? "https:" + (image.fields.galleryImage.fields.file as { url: string }).url
+                    : ""
+                }
+                alt={
+                  (image.fields?.galleryImage?.fields?.file && typeof image.fields.galleryImage.fields.file.fileName === "string"
+                    ? image.fields.galleryImage.fields.file.fileName
+                    : typeof image.fields?.title === "string"
+                    ? image.fields.title
+                    : "Gallery image")
+                }
                 width={352}
                 height={400}
                 className="lgPlus:w-auto lgPlus:h-auto h-auto w-auto md:w-[534px] md:h-[667px] "
               />
               <p key={ind} className="text-xs -mt-10 pl-3 pb-6 text-[#1D1D1F]">
-                {image.fields.title}
+                {typeof image.fields.title === "string" ? image.fields.title : ""}
               </p>
             </div>
           ))}

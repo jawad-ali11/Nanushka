@@ -7,11 +7,19 @@ type Props = {
 };
 const Hero = ({ banner }: Props) => {
 
-const imageUrl = "https:" + (banner[1]?.fields?.bannerImage?.fields?.file.url ?? "");
+const imageUrl =
+  "https:" +
+  (banner[1]?.fields?.bannerImage &&
+    "fields" in banner[1].fields.bannerImage &&
+    ((banner[1].fields.bannerImage.fields as unknown) as { file?: { url?: string } })?.file?.url
+      ? ((banner[1].fields.bannerImage.fields as unknown) as { file?: { url?: string } })?.file?.url
+      : "");
   const imageUrlSmallScreen =
-    "https:" + banner[0].fields.bannerImage.fields?.file?.url;
+    "https:" +
+    (((banner[0].fields.bannerImage.fields as unknown) as { file?: { url?: string } })?.file?.url || "");
   const bannerText = banner[1].fields.title;
-  const alt = banner[1].fields.bannerImage?.fields?.file?.fileName;
+  const alt =
+    (((banner[1].fields.bannerImage?.fields as unknown) as { file?: { fileName?: string } })?.file?.fileName) || "";
   //  console.log(alt)
     console.log("banner iamge", banner[0]);
   return (
@@ -34,7 +42,7 @@ const imageUrl = "https:" + (banner[1]?.fields?.bannerImage?.fields?.file.url ??
       </div>
       <div className="flex px-6  md:items-center h-full md:justify-start justify-center items-start">
         {/* md:items-center md:justify-start md:h-[700px] justify-center items-center h-[1450px] */}
-        <p className="md:text-base text-xs ">{bannerText}</p>
+        <p className="md:text-base text-xs ">{typeof bannerText === "string" ? bannerText : ""}</p>
       </div>
     </div>
   );

@@ -40,18 +40,19 @@ export interface Banner {
 export type BannerSkeleton = EntrySkeletonType<Banner>;
 export type BannerEntry = Entry<BannerSkeleton>;
 
-export interface Gallery {
-  title: string;
-
-  galleryImage: {
-    fields: {
-      file: {
-        fileName: string;
-        url: string;
+type Gallery = {
+  fields: {
+    title?: string;
+    galleryImage?: {
+      fields?: {
+        file?: {
+          url?: string;
+          fileName?: string;
+        };
       };
     };
   };
-}
+};
 export type GallerySkeleton = EntrySkeletonType<Gallery>;
 export type GalleryEntry = Entry<GallerySkeleton>;
 
