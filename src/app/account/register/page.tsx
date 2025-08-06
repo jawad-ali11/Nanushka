@@ -4,7 +4,6 @@ import React from "react";
 import Button from "../../../components/common/Button";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { RiErrorWarningFill } from "react-icons/ri";
-import CountrySelect from "@/src/components/common/CountrySelect";
 import CountryCodeSelect from "@/src/components/common/CountryCodeSelect";
 
 
@@ -20,13 +19,13 @@ export default function Register() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm<Inputs>({
     mode: "onChange",
   });
 
   const onSubmit: SubmitHandler<Inputs> = (data) => {
+    console.log("register form data", data)
   };
 
  

@@ -1,14 +1,12 @@
 import { Document } from "@contentful/rich-text-types";
-import { Entry, EntrySkeletonType } from "contentful";
+import { Asset, Entry, EntrySkeletonType } from "contentful";
 
 export interface AnnouncementFields {
-  fields: {
-    title: string;
-    icon: {
-      fields: {
-        file: {
-          url: string;
-        };
+  title: string;
+  icon: {
+    fields: {
+      file: {
+        url: string;
       };
     };
   };
@@ -21,26 +19,23 @@ export type AnnouncementSkeleton = EntrySkeletonType<AnnouncementFields>;
 export type AnnouncementEntry = Entry<AnnouncementSkeleton>;
 
 export interface NavbarTabs {
-  fields: {
-    mainTab: string;
-  };
+  mainTab: string;
 }
 export type NavbarTabsSkeleton = EntrySkeletonType<NavbarTabs>;
 export type NavbarTabsEntry = Entry<NavbarTabsSkeleton>;
 
-export interface Banner {
-  fields: {
-    title: string;
+export interface ImageFile {
+  url: string;
+  fileName: string;
+  contentType: string;
+}
 
-    bannerImage: {
-      fields: {
-        file: {
-          fileName: string;
-          url: string;
-        };
-      };
-    };
-  };
+export interface AssetFields {
+  file: ImageFile;
+}
+export interface Banner {
+  title: string;
+  bannerImage: Asset<"without-locales">;
 }
 export type BannerSkeleton = EntrySkeletonType<Banner>;
 export type BannerEntry = Entry<BannerSkeleton>;
@@ -60,8 +55,6 @@ export interface Gallery {
 export type GallerySkeleton = EntrySkeletonType<Gallery>;
 export type GalleryEntry = Entry<GallerySkeleton>;
 
-
-
 export interface Footer {
   refrence: SectionEntry[];
 }
@@ -71,9 +64,8 @@ export type FooterEntry = Entry<FooterSkeleton>;
 
 export interface Section {
   heading: string;
-  subTabs: Document; 
+  subTabs: Document;
 }
 
 export type SectionSkeleton = EntrySkeletonType<Section>;
 export type SectionEntry = Entry<SectionSkeleton>;
-

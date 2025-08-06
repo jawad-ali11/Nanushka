@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, easeOut, motion } from "framer-motion";
 import Image from "next/image";
-import {  AnnouncementFields } from "@/src/types/contentful";
+import {  AnnouncementEntry } from "@/src/types/contentful";
 
 type Props = {
-  title: AnnouncementFields[];
+  title: AnnouncementEntry[];
 }
 
 const Announcements = ({ title }: Props) => {
@@ -18,7 +18,7 @@ const Announcements = ({ title }: Props) => {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  });
 
   const  announce = title[currentIndex].fields.title;
   const { id: elementId } = title[currentIndex].sys;

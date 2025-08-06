@@ -2,7 +2,7 @@ import React from "react";
 import { IoMdInformationCircle } from "react-icons/io";
 import Form from "../common/Form";
 import CountrySelect from "../common/CountrySelect";
-import { FooterEntry, SectionEntry } from "@/src/types/contentful";
+import { FooterEntry } from "@/src/types/contentful";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import { BLOCKS } from "@contentful/rich-text-types";
 import Link from "next/link";
@@ -13,7 +13,7 @@ type Props = {
 
 const Footer = ({ data }: Props) => {
   const references = data[0]?.fields.refrence;
-  console.log("in Footer data", references[0]);
+  // console.log("in Footer data", references[0]);
   return (
     <div className="px-6 pt-32 pb-16 flex gap-4 max-w-[1440px] lg:flex-row flex-col">
       <div className="w-[412px] lg:w-[450px]">

@@ -5,24 +5,20 @@ import { RiErrorWarningFill } from "react-icons/ri";
 type Props = {
   type?: string;
   placeholder?: string;
-  required?: boolean;
   width?: string;
   btnText?: string;
   padding?: string;
   placeholderSize?: string;
   error?: string;
-  label?: string;
 };
 const Input = ({
   type = "text",
   placeholder,
-  required,
   width,
   btnText,
   padding = "pb-1.5",
   placeholderSize = "placeholder:text-[11px]",
   error,
-  label,
   ...rest
 }: Props) => {
   return (

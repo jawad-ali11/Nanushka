@@ -1,6 +1,6 @@
 import React from "react";
 import rightArrow from "../../assets/rightArrow.svg";
-import CountryList, { Country } from "country-list-with-dial-code-and-flag";
+import CountryList from "country-list-with-dial-code-and-flag";
 import Image from "next/image";
 
 const CountryCodeSelect = () => {

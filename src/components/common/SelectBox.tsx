@@ -1,8 +1,10 @@
 'use client'
 import React, { useState } from "react";
-
-const SelectBox = ({width}) => {
-  const [value, setValue] = useState("Categories");
+type Props = {
+  width?:string;
+}
+const SelectBox = ({width}:Props) => {
+  const [value, setValue] = useState<string>("Categories");
 
   return (
  
