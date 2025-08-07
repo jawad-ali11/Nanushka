@@ -1,5 +1,4 @@
 "use client";
-import { NavbarTabs, NavbarTabsEntry } from "@/src/types/contentful";
 import React, { useEffect, useState } from "react";
 import logo from "../../assets/logo.svg";
 import searchIcon from "../../assets/searchIcon.svg";
@@ -9,12 +8,17 @@ import Image from "next/image";
 import hamberger from "../../assets/hamberger.svg";
 import MenuBar from "./MenuBar";
 import Link from "next/link";
+import NavBarHoverModel from "../common/NavBarHoverModel";
+import { NavbarTabsEntry } from "@/src/types/contentful";
 
 type Props = {
-  mainTabs: NavbarTabs[];
+  mainTabs: NavbarTabsEntry[];
 };
 const Navbar = ({ mainTabs }: Props) => {
   //   console.log("in nav bar componet",mainTabs[0])
+  const [hoveredValue, setHoveredValue] = useState<string | null>(null);
+  const [isHovering, setIsHovering] = useState(false);
+  const showModel = hoveredValue && isHovering;
 
   const [scrolled, setScrolled] = useState(false);
   const [openSideBar, setOpenSideBar] = useState(false);
@@ -29,7 +33,7 @@ const Navbar = ({ mainTabs }: Props) => {
   }, []);
   return (
     <div
-      className={` lgPlus:hover:bg-white sticky top-0 duration-200 z-50 ${
+      className={` lgPlus:hover:bg-white sticky top-0 duration-200 z-50 max-w-[1440px] ${
         scrolled ? "bg-white" : "bg-transparent"
       }  `}
     >
@@ -40,12 +44,23 @@ const Navbar = ({ mainTabs }: Props) => {
             .reverse()
             .map((tab, ind) => {
               return (
-                <p
+                <div
                   key={ind}
-                  className="text-sm text-[#1e1e20]   py-[25px] cursor-pointer hover:underline underline-offset-2"
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (typeof tab.fields.mainTab === "string" && tab.fields.mainTab !== "New In") {
+                      setIsHovering(true);
+                    }
+                  }}
+                  onMouseLeave={() => setIsHovering(false)}
                 >
-                  {tab.fields.mainTab}
-                </p>
+                  <p
+                    onMouseEnter={() => setHoveredValue(String(tab.fields.mainTab))}
+                    className="text-sm text-[#1e1e20]   py-[25px] cursor-pointer hover:underline underline-offset-2"
+                  >
+                    {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
+                  </p>
+                </div>
               );
             })}
         </div>
@@ -68,7 +83,9 @@ const Navbar = ({ mainTabs }: Props) => {
           />
         </div>
         <div className="p-2   lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto lgPlus:h-auto">
-         <Link href={'/'}> <Image src={logo} alt="logo" width={150.9} height={60} /></Link> 
+          <Link href={"/"}>
+            <Image src={logo} alt="logo" width={150.9} height={60} />
+          </Link>
         </div>
         <div className="flex  gap-5 -mt-1 lgPlus:pr-6 cursor-pointer">
           <Image
@@ -78,12 +95,20 @@ const Navbar = ({ mainTabs }: Props) => {
             height={10}
             className="hidden lgPlus:block"
           />
-          <Link href={'/account/login'}>
+          <Link href={"/account/login"}>
             <Image src={account} alt="logo" width={12} height={10} />
           </Link>
           <Image src={cart} alt="logo" width={12} height={15} />
         </div>
       </div>
+
+      {showModel && (
+        <NavBarHoverModel
+          hoveredTab={hoveredValue}
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        />
+      )}
 
       {openSideBar && (
         <MenuBar setOpenSideBar={setOpenSideBar} data={mainTabs} />

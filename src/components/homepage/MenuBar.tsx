@@ -1,13 +1,13 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 import cancell from "../../assets/cancell.svg";
-import { NavbarTabs } from "@/src/types/contentful";
 import rightArrow from "../../assets/rightArrow.svg";
 import { motion, AnimatePresence } from "framer-motion";
+import { NavbarTabsEntry } from "@/src/types/contentful";
 
 type Props = {
   setOpenSideBar: React.Dispatch<React.SetStateAction<boolean>>;
-  data: NavbarTabs[];
+  data: NavbarTabsEntry[];
 };
 const MenuBar = ({ setOpenSideBar, data }: Props) => {
   useEffect(() => {
@@ -46,9 +46,9 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
               .reverse()
               .map((tab, ind) => {
                 return (
-                  <div className="flex items-center justify-between cursor-pointer">
-                    <p key={ind} className="text-base text-black   py-4 ">
-                      {tab.fields.mainTab}
+                  <div key={ind} className="flex items-center justify-between cursor-pointer">
+                    <p  className="text-base text-black   py-4 ">
+                      {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
                     </p>
                     <Image
                       src={rightArrow}
@@ -56,7 +56,7 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
                       width={6}
                       height={10}
                       className={`${
-                        tab.fields.mainTab === "New In" ? "hidden" : "block"
+                        typeof tab.fields?.mainTab === "string" && tab.fields.mainTab === "New In" ? "hidden" : "block"
                       }`}
                     />
                   </div>

@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, easeOut, motion } from "framer-motion";
 import Image from "next/image";
-import {  AnnouncementFields } from "@/src/types/contentful";
+import {  AnnouncementEntry } from "@/src/types/contentful";
 
 type Props = {
-  title: AnnouncementFields[];
+  title: AnnouncementEntry[];
 }
 
 const Announcements = ({ title }: Props) => {
@@ -18,12 +18,28 @@ const Announcements = ({ title }: Props) => {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  });
 
-  const  announce = title[currentIndex].fields.title;
+  const announceField = title[currentIndex].fields.title;
+  const announce = typeof announceField === "string"
+    ? announceField
+    : typeof announceField === "object" && announceField !== null
+      ? announceField["en-US"] || Object.values(announceField)[0]
+      : "";
   const { id: elementId } = title[currentIndex].sys;
 
-  const hasIcon = title[currentIndex].fields.icon?.fields?.file?.url;
+  const icon = title[currentIndex].fields.icon;
+  const hasIcon =
+    icon &&
+    typeof icon === "object" &&
+    "fields" in icon &&
+    icon.fields &&
+    typeof (icon.fields as { file?: { url?: string } }).file === "object" &&
+    (icon.fields as { file?: { url?: string } }).file &&
+    (icon.fields as { file?: { url?: string } }).file !== undefined &&
+    "url" in (icon.fields as { file?: { url?: string } }).file!
+      ? ((icon.fields as { file?: { url?: string } }).file as { url?: string }).url
+      : undefined;
 
   const imageUrl = hasIcon ?  "https:" + hasIcon : "";
     // console.log("image url is ===", imageUrl);
