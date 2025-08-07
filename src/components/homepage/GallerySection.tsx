@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { GalleryEntry } from "@/src/types/contentful";
 import Image from "next/image";
 import React from "react";
@@ -16,23 +17,22 @@ const GallerySection = ({ images }: Props) => {
             <div key={ind} className="">
               <Image
                 src={
-                  typeof image.fields?.galleryImage?.fields?.file?.url === "string"
-                    ? "https:" + (image.fields.galleryImage.fields.file as { url: string }).url
+                  typeof image.fields?.galleryImage?.fields === "object" &&
+                  typeof (image.fields.galleryImage.fields as any)?.file?.url === "string"
+                    ? "https:" + (image.fields.galleryImage.fields as any).file.url
                     : ""
                 }
                 alt={
-                  (image.fields?.galleryImage?.fields?.file && typeof image.fields.galleryImage.fields.file.fileName === "string"
-                    ? image.fields.galleryImage.fields.file.fileName
-                    : typeof image.fields?.title === "string"
-                    ? image.fields.title
-                    : "Gallery image")
+                   "Gallery image"
                 }
                 width={352}
                 height={400}
                 className="lgPlus:w-auto lgPlus:h-auto h-auto w-auto md:w-[534px] md:h-[667px] "
               />
               <p key={ind} className="text-xs -mt-10 pl-3 pb-6 text-[#1D1D1F]">
-                {typeof image.fields.title === "string" ? image.fields.title : ""}
+                {typeof image.fields.title === "string"
+                  ? image.fields.title
+                  : ""}
               </p>
             </div>
           ))}
@@ -45,14 +45,25 @@ const GallerySection = ({ images }: Props) => {
           .map((image, ind) => (
             <div key={ind}>
               <Image
-                src={"https:" + image.fields.galleryImage?.fields?.file.url}
-                alt={image.fields.galleryImage?.fields?.file.fileName}
+                src={
+                  image.fields?.galleryImage &&
+                  typeof image.fields.galleryImage === "object" &&
+                  image.fields.galleryImage.fields &&
+                  typeof (image.fields.galleryImage.fields as any).file?.url === "string"
+                    ? "https:" + (image.fields.galleryImage.fields as any).file.url
+                    : ""
+                }
+                alt={
+                  typeof (image.fields.galleryImage?.fields as any)?.file?.fileName === "string"
+                    ? (image.fields.galleryImage.fields as any).file.fileName
+                    : "Gallery image"
+                }
                 width={720}
                 height={400}
                 className="lgPlus:w-[720px] lgPlus:h-[500px] w-full h-[684px]"
               />
               <div className="-mt-12 text-white pl-6 pb-6">
-                <p>{image.fields.title}</p>
+                <p>{typeof image.fields.title === "string" ? image.fields.title : ""}</p>
               </div>
             </div>
           ))}

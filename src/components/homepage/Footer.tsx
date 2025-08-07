@@ -40,25 +40,26 @@ const Footer = ({ data }: Props) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 w-[1000px]">
-        {references.map((section, index) => (
-          <div key={index}>
-            <h3 className="text-xs text-[#1e1e20] mb-5">
-              {section.fields.heading}
-            </h3>
-            <div className="text-[11px] text-[#1e1e20]">
-              {documentToReactComponents(section.fields.subTabs, {
-                renderNode: {
-                  [BLOCKS.LIST_ITEM]: (node, children) => (
-                    <li className="mb-2 cursor-pointer hover:underline underline-offset-2">
-                      {children}
-                    </li>
-                  ),
-                },
-              })}
+        {Array.isArray(references) &&
+          references.map((section, index) => (
+            <div key={index}>
+              <h3 className="text-xs text-[#1e1e20] mb-5">
+                {section.fields.heading}
+              </h3>
+              <div className="text-[11px] text-[#1e1e20]">
+                {documentToReactComponents(section.fields.subTabs, {
+                  renderNode: {
+                    [BLOCKS.LIST_ITEM]: (node, children) => (
+                      <li className="mb-2 cursor-pointer hover:underline underline-offset-2">
+                        {children}
+                      </li>
+                    ),
+                  },
+                })}
+              </div>
+              <hr className="block lg:hidden mt-9 mb-5" />
             </div>
-            <hr className="block lg:hidden mt-9 mb-5" />
-          </div>
-        ))}
+          ))}
       </div>
 
       <div className="text-[#1e1e20] text-[10px] pt-16 flex gap-1 lg:hidden">

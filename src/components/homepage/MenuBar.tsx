@@ -48,7 +48,7 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
                 return (
                   <div key={ind} className="flex items-center justify-between cursor-pointer">
                     <p  className="text-base text-black   py-4 ">
-                      {tab.fields.mainTab}
+                      {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
                     </p>
                     <Image
                       src={rightArrow}
@@ -56,7 +56,7 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
                       width={6}
                       height={10}
                       className={`${
-                        tab.fields?.mainTab === "New In" ? "hidden" : "block"
+                        typeof tab.fields?.mainTab === "string" && tab.fields.mainTab === "New In" ? "hidden" : "block"
                       }`}
                     />
                   </div>

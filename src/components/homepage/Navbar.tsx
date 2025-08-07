@@ -48,17 +48,17 @@ const Navbar = ({ mainTabs }: Props) => {
                   key={ind}
                   className="relative"
                   onMouseEnter={() => {
-                    if (tab.fields.mainTab !== "New In") {
+                    if (typeof tab.fields.mainTab === "string" && tab.fields.mainTab !== "New In") {
                       setIsHovering(true);
                     }
                   }}
                   onMouseLeave={() => setIsHovering(false)}
                 >
                   <p
-                    onMouseEnter={() => setHoveredValue(tab.fields.mainTab)}
+                    onMouseEnter={() => setHoveredValue(String(tab.fields.mainTab))}
                     className="text-sm text-[#1e1e20]   py-[25px] cursor-pointer hover:underline underline-offset-2"
                   >
-                    {tab.fields.mainTab}
+                    {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
                   </p>
                 </div>
               );
