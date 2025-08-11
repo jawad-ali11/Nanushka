@@ -90,14 +90,14 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
   };
 
   const isTouchpadScroll = (e: React.WheelEvent) => {
-    return e.deltaMode === 0 && Math.abs(e.deltaY) < 20;
+    return e.deltaMode === 0 && Math.abs(e.deltaX) < 20;
   };
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (images.length <= 1) return;
     if (!isTouchpadScroll(e)) return;
 
-    if (e.deltaY > 0 || e.deltaX > 0) {
+    if ( e.deltaX > 0) {
       changeImage("next");
     } else {
       changeImage("prev");

@@ -14,7 +14,7 @@ import {
 import client from "@/contentful";
 
 export const metadata: Metadata = {
-  title: "anushka.com",
+  title: "nanushka.com",
   description: "A Next.js app for anuska.com",
 };
 

@@ -25,25 +25,27 @@ const Navbar = ({ mainTabs }: Props) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
+      setScrolled(window.scrollY > 70);
       setIsHovering(false);
-      if(top === 25) {
-        setTop(window.scrollY > 60 ? 0 : 25);
-      }
+      // if(top === 25) {
+      //   setTop(window.scrollY > 20 ? 0 : 25);
+      // }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  });
+  }, []);
+
+
 
   return (
     <div
-      className={` lgPlus:hover:bg-white fixed ${top ===0 ? 'top-0' : "top-[25px]"} duration-200 w-full z-50  ${
-        scrolled ? "bg-white" : "bg-transparent"
-      }`}
+      className={` lgPlus:hover:bg-white  fixed ${
+        top === 0 ? "top-0" : "top-[25px]"
+      } duration-200 w-full z-50  ${scrolled ? "bg-white" : "bg-transparent"}`}
     >
       <div className="max-w-[1440px] mx-3 lgPlus:mx-4 flex justify-between  items-center  py-1.5 lgPlus:py-[1px]">
-        <div className="lgPlus:flex gap-4 hidden  ">
+        <div className="lgPlus:flex gap-4  hidden  ">
           {mainTabs.map((tab, ind) => {
             return (
               <div
@@ -62,11 +64,11 @@ const Navbar = ({ mainTabs }: Props) => {
                 {tab.fields.slug ? (
                   <Link href={"/collections/" + tab.fields.slug}>
                     <p
-                      onMouseEnter={() =>
+                      onMouseEnter={() => {
                         setHoveredValue(String(tab.fields.mainTab))
-                      }
+                      }}
                       onClick={() => setIsHovering(false)}
-                      className="text-sm text-[#1e1e20] font-light   py-[25px] cursor-pointer hover:underline underline-offset-2"
+                      className="text-sm  text-[#1e1e20] font-light   py-[25px] cursor-pointer hover:underline underline-offset-2"
                     >
                       {typeof tab.fields.mainTab === "string"
                         ? tab.fields.mainTab
