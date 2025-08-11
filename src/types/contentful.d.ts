@@ -20,6 +20,7 @@ export type AnnouncementEntry = Entry<AnnouncementSkeleton>;
 
 export interface NavbarTabs {
   mainTab: string;
+  slug: string;
 }
 export type NavbarTabsSkeleton = EntrySkeletonType<NavbarTabs>;
 export type NavbarTabsEntry = Entry<NavbarTabsSkeleton>;
@@ -35,13 +36,16 @@ export interface AssetFields {
 }
 export interface Banner {
   title: string;
+  slug: string;
   bannerImage: Asset<"without-locales">;
+  bannerSmallScreen: Asset<"without-locales">;
 }
 export type BannerSkeleton = EntrySkeletonType<Banner>;
 export type BannerEntry = Entry<BannerSkeleton>;
 
 export interface Gallery {
   title: string;
+  slug: string;
 
   galleryImage: {
     fields: {
@@ -69,3 +73,27 @@ export interface Section {
 
 export type SectionSkeleton = EntrySkeletonType<Section>;
 export type SectionEntry = Entry<SectionSkeleton>;
+
+
+
+
+
+export interface WomensShopAllFields {
+  slug?: string;
+  color?: string;
+  size?: string;
+  productType?: string;
+  title?: string;
+  featured?: string;
+  description?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  productCard?: ProductCard[]; 
+}
+
+export interface WomensShopAllSkeleton extends EntrySkeletonType {
+  fields: WomensShopAllFields;
+  contentTypeId: "womensShopAll";
+}
+
+export type PageData = Entry<WomensShopAllSkeleton>;

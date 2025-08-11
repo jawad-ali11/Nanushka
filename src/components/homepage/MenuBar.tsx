@@ -41,27 +41,32 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
             </button>
           </div>
           <div className="pt-10">
-            {data
-              .slice()
-              .reverse()
-              .map((tab, ind) => {
-                return (
-                  <div key={ind} className="flex items-center justify-between cursor-pointer">
-                    <p  className="text-base text-black   py-4 ">
-                      {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
-                    </p>
-                    <Image
-                      src={rightArrow}
-                      alt="rigt arrow"
-                      width={6}
-                      height={10}
-                      className={`${
-                        typeof tab.fields?.mainTab === "string" && tab.fields.mainTab === "New In" ? "hidden" : "block"
-                      }`}
-                    />
-                  </div>
-                );
-              })}
+            {data.map((tab, ind) => {
+              return (
+                <div
+                  key={ind}
+                  className="flex items-center justify-between cursor-pointer"
+                >
+                  <p className="text-base text-black   py-4 ">
+                    {typeof tab.fields.mainTab === "string"
+                      ? tab.fields.mainTab
+                      : ""}
+                  </p>
+                  <Image
+                    src={rightArrow}
+                    alt="rigt arrow"
+                    width={6}
+                    height={10}
+                    className={`${
+                      typeof tab.fields?.mainTab === "string" &&
+                      tab.fields.mainTab === "New In"
+                        ? "hidden"
+                        : "block"
+                    }`}
+                  />
+                </div>
+              );
+            })}
           </div>
         </motion.div>
       </motion.div>

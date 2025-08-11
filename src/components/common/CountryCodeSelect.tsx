@@ -5,7 +5,6 @@ import Image from "next/image";
 
 const CountryCodeSelect = () => {
   const data = CountryList.getAll();
-  console.log(CountryList.findOneByDialCode('+92'));
   return (
     <div className="pt-8 border-b pb-2  flex ">
       <select

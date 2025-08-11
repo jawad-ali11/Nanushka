@@ -39,7 +39,7 @@ const Footer = ({ data }: Props) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 w-[1000px]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 lg:w-[1000px]">
         {Array.isArray(references) &&
           references.map((section, index) => (
             <div key={index}>
@@ -50,7 +50,7 @@ const Footer = ({ data }: Props) => {
                 {documentToReactComponents(section.fields.subTabs, {
                   renderNode: {
                     [BLOCKS.LIST_ITEM]: (node, children) => (
-                      <li className="mb-2 cursor-pointer hover:underline underline-offset-2">
+                      <li className="mb-2  cursor-pointer hover:underline underline-offset-2">
                         {children}
                       </li>
                     ),

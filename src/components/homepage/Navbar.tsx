@@ -15,54 +15,82 @@ type Props = {
   mainTabs: NavbarTabsEntry[];
 };
 const Navbar = ({ mainTabs }: Props) => {
-  //   console.log("in nav bar componet",mainTabs[0])
   const [hoveredValue, setHoveredValue] = useState<string | null>(null);
-  const [isHovering, setIsHovering] = useState(false);
+  const [isHovering, setIsHovering] = useState<boolean>(false);
   const showModel = hoveredValue && isHovering;
 
   const [scrolled, setScrolled] = useState(false);
   const [openSideBar, setOpenSideBar] = useState(false);
+  const [top, setTop] = useState<number | string>(25);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 70);
+      setIsHovering(false);
+      // if(top === 25) {
+      //   setTop(window.scrollY > 20 ? 0 : 25);
+      // }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+
+
   return (
     <div
-      className={` lgPlus:hover:bg-white sticky top-0 duration-200 z-50 max-w-[1440px] ${
-        scrolled ? "bg-white" : "bg-transparent"
-      }  `}
+      className={` lgPlus:hover:bg-white  fixed ${
+        top === 0 ? "top-0" : "top-[25px]"
+      } duration-200 w-full z-50  ${scrolled ? "bg-white" : "bg-transparent"}`}
     >
       <div className="max-w-[1440px] mx-3 lgPlus:mx-4 flex justify-between  items-center  py-1.5 lgPlus:py-[1px]">
-        <div className="lgPlus:flex gap-4 hidden ">
-          {mainTabs
-            .slice()
-            .reverse()
-            .map((tab, ind) => {
-              return (
-                <div
-                  key={ind}
-                  className="relative"
-                  onMouseEnter={() => {
-                    if (typeof tab.fields.mainTab === "string" && tab.fields.mainTab !== "New In") {
-                      setIsHovering(true);
-                    }
-                  }}
-                  onMouseLeave={() => setIsHovering(false)}
-                >
+        <div className="lgPlus:flex gap-4  hidden  ">
+          {mainTabs.map((tab, ind) => {
+            return (
+              <div
+                key={ind}
+                className="relative"
+                onMouseEnter={() => {
+                  if (
+                    typeof tab.fields.mainTab === "string" &&
+                    tab.fields.mainTab !== "New In"
+                  ) {
+                    setIsHovering(true);
+                  }
+                }}
+                onMouseLeave={() => setIsHovering(false)}
+              >
+                {tab.fields.slug ? (
+                  <Link href={"/collections/" + tab.fields.slug}>
+                    <p
+                      onMouseEnter={() => {
+                        setHoveredValue(String(tab.fields.mainTab))
+                      }}
+                      onClick={() => setIsHovering(false)}
+                      className="text-sm  text-[#1e1e20] font-light   py-[25px] cursor-pointer hover:underline underline-offset-2"
+                    >
+                      {typeof tab.fields.mainTab === "string"
+                        ? tab.fields.mainTab
+                        : ""}
+                    </p>
+                  </Link>
+                ) : (
                   <p
-                    onMouseEnter={() => setHoveredValue(String(tab.fields.mainTab))}
-                    className="text-sm text-[#1e1e20]   py-[25px] cursor-pointer hover:underline underline-offset-2"
+                    onMouseEnter={() =>
+                      setHoveredValue(String(tab.fields.mainTab))
+                    }
+                    onClick={() => setIsHovering(false)}
+                    className="text-sm text-[#1e1e20] font-light   py-[25px] cursor-pointer hover:underline underline-offset-2"
                   >
-                    {typeof tab.fields.mainTab === "string" ? tab.fields.mainTab : ""}
+                    {typeof tab.fields.mainTab === "string"
+                      ? tab.fields.mainTab
+                      : ""}
                   </p>
-                </div>
-              );
-            })}
+                )}
+              </div>
+            );
+          })}
         </div>
         <div className="flex gap-4 lgPlus:hidden">
           <button onClick={() => setOpenSideBar(true)}>
@@ -87,7 +115,7 @@ const Navbar = ({ mainTabs }: Props) => {
             <Image src={logo} alt="logo" width={150.9} height={60} />
           </Link>
         </div>
-        <div className="flex  gap-5 -mt-1 lgPlus:pr-6 cursor-pointer">
+        <div className="flex  gap-6 -mt-1 lgPlus:pr-3 cursor-pointer">
           <Image
             src={searchIcon}
             alt="logo"
@@ -107,6 +135,7 @@ const Navbar = ({ mainTabs }: Props) => {
           hoveredTab={hoveredValue}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
+          //  setHoveredValue={setHoveredValue}
         />
       )}
 

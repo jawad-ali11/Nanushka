@@ -17,7 +17,6 @@ export default async function Home() {
     content_type: "gallery",
   });
 
-  // console.log("footer res", bannerRes.items);
 
   return (
     <div>
