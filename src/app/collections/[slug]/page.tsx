@@ -33,7 +33,7 @@ export default async function Page({ params }: PageProps) {
     return <div>No products found for this category.</div>;
   }
 
-  console.log("pageData", pageData);
+  // console.log("pageData", pageData);
 
   return (
     <div>

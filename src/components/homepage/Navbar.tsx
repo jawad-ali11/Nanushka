@@ -36,7 +36,6 @@ const Navbar = ({ mainTabs }: Props) => {
     return () => window.removeEventListener("scroll", handleScroll);
   });
 
-  console.log("mainTabs", mainTabs);
   return (
     <div
       className={` lgPlus:hover:bg-white fixed ${top ===0 ? 'top-0' : "top-[25px]"} duration-200 w-full z-50  ${
