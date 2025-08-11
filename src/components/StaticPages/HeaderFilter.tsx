@@ -34,10 +34,10 @@ const HeaderFilter = ({ pageData, gridView, setGridView }: Props) => {
     : "Featured not specified") as string;
   return (
     <div>
-      <div className="border-t pt-6 pl-4  flex items-center  pr-7  justify-between     ">
-        <div className="flex items-center gap-8 w-[550px]">
+      <div className="border-t  pt-5 pl-4 pb-4  flex items-center  pr-7  justify-between      ">
+        <div className="flex  items-center gap-8 w-[550px]">
           <div className="text-[#1e1e20] group text-[11px] flex gap-2  ">
-            <p className="group-hover:underline underline-offset-2 cursor-pointer">
+            <p className=" group-hover:underline underline-offset-2 cursor-pointer">
               {color}
             </p>
             <Image

@@ -7,44 +7,63 @@ type Props = {
   banner: BannerEntry[];
 };
 const Hero = ({ banner }: Props) => {
-const imageUrl = "https:" +
-  (banner[0]?.fields?.bannerImage &&
+  const imageUrl =
+    "https:" +
+    (banner[0]?.fields?.bannerImage &&
     "fields" in banner[0].fields.bannerImage &&
-    ((banner[0].fields.bannerImage.fields as unknown) as { file?: { url?: string } })?.file?.url
-      ? ((banner[0].fields.bannerImage.fields as unknown) as { file?: { url?: string } })?.file?.url
+    (
+      banner[0].fields.bannerImage.fields as unknown as {
+        file?: { url?: string };
+      }
+    )?.file?.url
+      ? (
+          banner[0].fields.bannerImage.fields as unknown as {
+            file?: { url?: string };
+          }
+        )?.file?.url
       : "");
   const imageUrlSmallScreen =
     "https:" +
-    (((banner[0].fields.bannerSmallScreen.fields as unknown) as { file?: { url?: string } })?.file?.url || "");
+    ((
+      banner[0].fields.bannerSmallScreen.fields as unknown as {
+        file?: { url?: string };
+      }
+    )?.file?.url || "");
   const bannerText = banner[0].fields.title;
   const alt =
-    (((banner[0].fields.bannerImage?.fields as unknown) as { file?: { fileName?: string } })?.file?.fileName) || "";
+    (
+      banner[0].fields.bannerImage?.fields as unknown as {
+        file?: { fileName?: string };
+      }
+    )?.file?.fileName || "";
   //  console.log(alt)
   return (
-    <Link href={"/collections/" + banner[0].fields.slug}>
-    <div className="relative cursor-pointer  max-w-[1440px]">
-      <div className="   -top-[48px]  lgPlus:-top-[72px]  w-full">
-        <Image
-          src={imageUrl}
-          alt={alt}
-          width={1440}
-          height={600}
-          className="md:block hidden"
-        />
-        <Image
-          src={imageUrlSmallScreen}
-          alt={alt}
-          width={1440}
-          height={600}
-          className="block md:hidden"
-        />
-      </div>
-      <div className="flex px-6 absolute -top-5 md:-top-0   md:items-center h-full md:justify-start justify-center w-[100vh]    items-end">
-        {/* md:items-center md:justify-start md:h-[700px] justify-center items-center h-[1450px] */}
-        <p className="md:text-base  text-xs  text-center ">{typeof bannerText === "string" ? bannerText : ""}</p>
-      </div>
+    <div className="relative cursor-pointer ">
+      <Link href={"/collections/" + banner[0].fields.slug}>
+        <div className="   -top-[48px]  lgPlus:-top-[72px]  w-full">
+          <Image
+            src={imageUrl}
+            alt={alt}
+            width={1440}
+            height={600}
+            className="md:block hidden w-[-webkit-fill-available]"
+          />
+          <Image
+            src={imageUrlSmallScreen}
+            alt={alt}
+            width={1440}
+            height={600}
+            className="block md:hidden"
+          />
+        </div>
+        <div className="flex px-6 absolute -top-5 md:-top-0   md:items-center h-full md:justify-start justify-center w-[100vh]    items-end">
+          {/* md:items-center md:justify-start md:h-[700px] justify-center items-center h-[1450px] */}
+          <p className="md:text-base  text-xs  text-center ">
+            {typeof bannerText === "string" ? bannerText : ""}
+          </p>
+        </div>
+      </Link>
     </div>
-    </Link>
   );
 };
 

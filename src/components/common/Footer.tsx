@@ -15,8 +15,8 @@ const Footer = ({ data }: Props) => {
   const references = data[0]?.fields.refrence;
   // console.log("in Footer data", references[0]);
   return (
-    <div className="px-6 pt-32 pb-16 flex gap-4 max-w-[1440px] lg:flex-row flex-col">
-      <div className="w-[412px] lg:w-[450px]">
+    <div className="px-6 pt-32 pb-16 flex gap-4 justify-between lg:flex-row flex-col">
+      <div className="w-[25%]">
         <div className="flex items-center gap-2 mb-9">
           <p className="text-xs text-[#1e1e20]">Nanushka First Glance</p>
           <IoMdInformationCircle className="text-[#1e1e20] mt-[1px] size-[13.54px]" />
@@ -39,7 +39,7 @@ const Footer = ({ data }: Props) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 lg:w-[1000px]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 w-[75%]">
         {Array.isArray(references) &&
           references.map((section, index) => (
             <div key={index}>

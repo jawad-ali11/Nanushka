@@ -10,7 +10,7 @@ type Props = {
 const CtaText = ({  ctaText, description, ctaLink }: Props) => {
   return (
     <div>
-      <p className="text-[#1e1e20] text-[11px] text-center  pb-9">
+      <p className="text-[#1e1e20] text-[11px] text-center  pt-16 pb-9">
         {typeof description === "string" ? description : ""}
       </p>
 

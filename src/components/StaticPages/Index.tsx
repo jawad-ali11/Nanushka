@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import HeaderFilter from "./HeaderFilter";
 import ProductCards from "./ProductCards";
 import CtaText from "./CtaText";
@@ -10,11 +10,34 @@ interface Props {
 }
 export default function Index({ pageData }: Props) {
   const [gridView, setGridView] = useState(4);
-    const fields = pageData.fields as unknown as WomensShopAllFields;
+  const fields = pageData.fields as unknown as WomensShopAllFields;
+  const [hideNavbar, setHideNavbar] = useState<boolean>(false);
+  const [top, setTop] = useState<string>("top-20");
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const totalHeight = document.documentElement.scrollHeight;
+      const viewportHeight = window.innerHeight;
+
+      if (scrollPosition + viewportHeight >= totalHeight - 100) {
+        setHideNavbar(true);
+      } else {
+        setHideNavbar(false);
+      }
+      setTop(window.scrollY > 27 ? "top-[70px]" : "top-20");
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div>
-      <div className="sticky top-[70px] pb-5  z-40 bg-white">
+      <div
+        className={`sticky   ${top}  z-40 bg-white transition-transform duration-300 ${
+          hideNavbar ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
         <HeaderFilter
           pageData={pageData}
           gridView={gridView}
@@ -22,21 +45,11 @@ export default function Index({ pageData }: Props) {
         />
       </div>
       <CtaText
-        ctaText={
-          typeof fields.ctaText === "string"
-            ? fields.ctaText
-            : ""
-        }
+        ctaText={typeof fields.ctaText === "string" ? fields.ctaText : ""}
         description={
-          typeof fields.description === "string"
-            ? fields.description
-            : ""
+          typeof fields.description === "string" ? fields.description : ""
         }
-        ctaLink={
-          typeof fields.ctaLink === "string"
-            ? fields.ctaLink
-            : ""
-        }
+        ctaLink={typeof fields.ctaLink === "string" ? fields.ctaLink : ""}
       />
       <ProductCards
         cardsData={
