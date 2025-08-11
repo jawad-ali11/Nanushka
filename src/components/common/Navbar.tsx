@@ -6,9 +6,9 @@ import account from "../../assets/account.svg";
 import cart from "../../assets/cart.svg";
 import Image from "next/image";
 import hamberger from "../../assets/hamberger.svg";
-import MenuBar from "./MenuBar";
+import MenuBar from "../homepage/MenuBar";
 import Link from "next/link";
-import NavBarHoverModel from "../common/NavBarHoverModel";
+import NavBarHoverModel from "./NavBarHoverModel";
 import { NavbarTabsEntry } from "@/src/types/contentful";
 
 type Props = {
@@ -21,30 +21,27 @@ const Navbar = ({ mainTabs }: Props) => {
 
   const [scrolled, setScrolled] = useState(false);
   const [openSideBar, setOpenSideBar] = useState(false);
-  const [top, setTop] = useState<number | string>(25);
+  const [top, setTop] = useState<string>("");
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 70);
       setIsHovering(false);
-      // if(top === 25) {
-      //   setTop(window.scrollY > 20 ? 0 : 25);
-      // }
+
+      setTop(window.scrollY > 20 ? "top-0" : "top-[25px]");
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-
-
   return (
     <div
-      className={` lgPlus:hover:bg-white  fixed ${
-        top === 0 ? "top-0" : "top-[25px]"
-      } duration-200 w-full z-50  ${scrolled ? "bg-white" : "bg-transparent"}`}
+      className={` lgPlus:hover:bg-white fixed w-[-webkit-fill-available]  ${top} duration-200  z-50  ${
+        scrolled ? " bg-white" : "bg-transparent"
+      }`}
     >
-      <div className="max-w-[1440px] mx-3 lgPlus:mx-4 flex justify-between  items-center  py-1.5 lgPlus:py-[1px]">
+      <div className=" mx-3 lgPlus:mx-4 flex justify-between  items-center   py-1.5 lgPlus:py-[1px]">
         <div className="lgPlus:flex gap-4  hidden  ">
           {mainTabs.map((tab, ind) => {
             return (
@@ -65,7 +62,7 @@ const Navbar = ({ mainTabs }: Props) => {
                   <Link href={"/collections/" + tab.fields.slug}>
                     <p
                       onMouseEnter={() => {
-                        setHoveredValue(String(tab.fields.mainTab))
+                        setHoveredValue(String(tab.fields.mainTab));
                       }}
                       onClick={() => setIsHovering(false)}
                       className="text-sm  text-[#1e1e20] font-light   py-[25px] cursor-pointer hover:underline underline-offset-2"

@@ -10,7 +10,7 @@ const GallerySection = ({ images }: Props) => {
   // console.log("images of gkery in==", images[0].galleryImage.fields.file.url);
   return (
     <div className="bg-[#f1f1f1]">
-      <div className="grid grid-cols-2  lgPlus:grid-cols-4  place-items-center   ">
+      <div className="grid grid-cols-2  lgPlus:grid-cols-4     ">
         {images
           .slice(2, 6)
           .reverse()
@@ -29,7 +29,7 @@ const GallerySection = ({ images }: Props) => {
                   alt={"Gallery image"}
                   width={352}
                   height={400}
-                  className="lgPlus:w-auto lgPlus:h-auto h-auto w-auto md:w-[534px] md:h-[667px] "
+                  className="lgPlus:w-[-webkit-fill-available]  lgPlus:h-auto h-auto w-auto md:w-[534px] md:h-[667px] "
                 />
                 <p
                   key={ind}
@@ -44,13 +44,13 @@ const GallerySection = ({ images }: Props) => {
           ))}
       </div>
 
-      <div className="flex flex-col justify-center lgPlus:flex-row ">
+      <div className="grid grid-cols-2">
         {images
           .slice(0, 2)
           .reverse()
           .map((image, ind) => (
             <Link href={"/collections/" + image.fields.slug} key={ind}>
-              <div className="cursor-pointer ">
+              <div className="cursor-pointer  ">
                 <Image
                   src={
                     image.fields?.galleryImage &&
@@ -68,9 +68,9 @@ const GallerySection = ({ images }: Props) => {
                       ? (image.fields.galleryImage.fields as any).file.fileName
                       : "Gallery image"
                   }
-                  width={720}
-                  height={400}
-                  className="lgPlus:w-[720px] lgPlus:h-[500px] w-full h-[684px]"
+                  width={1400}
+                  height={700}
+                  className=" w-[-webkit-fill-available] h-[904px]"
                 />
                 <div className="-mt-12 text-white pl-6 pb-6">
                   <p>

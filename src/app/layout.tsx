@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./global.css";
-import Announcements from "../components/homepage/Announcements";
-import Navbar from "../components/homepage/Navbar";
-import Footer from "../components/homepage/Footer";
+import Announcements from "../components/common/Announcements";
+import Navbar from "../components/common/Navbar";
 import {
   AnnouncementEntry,
   AnnouncementSkeleton,
@@ -12,6 +11,7 @@ import {
   NavbarTabsSkeleton,
 } from "../types/contentful";
 import client from "@/contentful";
+import Footer from "../components/common/Footer";
 
 export const metadata: Metadata = {
   title: "nanushka.com",
@@ -38,9 +38,11 @@ export default async function RootLayout({
     <html lang="en">
       <body className="">
         <Announcements title={announceRes.items as AnnouncementEntry[]} />
-        <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
-        <main className="">{children}</main>
-        <Footer data={footerRes.items as FooterEntry[]} />
+        <div className="flex flex-col min-h-screen">
+          <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
+          <main className="flex-1">{children}</main>
+          <Footer data={footerRes.items as FooterEntry[]} />
+        </div>
       </body>
     </html>
   );
