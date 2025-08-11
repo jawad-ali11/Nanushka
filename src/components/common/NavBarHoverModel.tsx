@@ -41,8 +41,8 @@ const NavBarHoverModel = ({
         onMouseLeave={onMouseLeave}
         className=" pb-10   w-screen bg-white  absolute "
       >
-        <div className="mx-3 lgPlus:mx-4 pt-10 flex ">
-          <div className="grid grid-cols-3 w-[850px]">
+        <div className="mx-3 lgPlus:mx-4 pr-3 pt-10 flex justify-between ">
+          <div className="grid grid-cols-3 ">
             {dataForTab?.map((section, sectionIndex) => (
               <div key={sectionIndex}>
                 {/* Section Heading */}
@@ -91,7 +91,7 @@ const NavBarHoverModel = ({
             ))}
           </div>
 
-          <div className="flex justify-end w-[530px] ">
+          <div >
             <Image
               src={imageSrc? imageSrc : ""}
               width={403}
