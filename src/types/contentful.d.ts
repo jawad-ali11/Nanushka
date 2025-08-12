@@ -97,3 +97,24 @@ export interface WomensShopAllSkeleton extends EntrySkeletonType {
 }
 
 export type PageData = Entry<WomensShopAllSkeleton>;
+
+
+export interface ProductCardFields {
+  productTitle: string; // Product Title
+  productImage: Asset; // Product Image
+  slug: string; // Slug
+  productPrice: string; // Product Price
+  productDescription: string; // Product Description
+  productColor: string; // Product Color
+  descriptionHeading: string; // Description Heading
+  descriptionHeadingContent: string; // Description Heading Content
+  materialsAndCareHeading: string; // Materials and Care Heading
+  materialsAndCareHeadingContent: string; // Materials and Care Heading Content
+  shippingAndDeliveryHeading: string; // Shipping & Delivery Heading
+  shippingAndDeliveryContent: string; // Shipping & Delivery Content
+  image2?: Asset; // Image 2 (optional)
+  image3?: Asset; // Image 3 (optional)
+}
+export type ProductCardSkeleton = EntrySkeletonType<ProductCardFields, "productCard">;
+export type ProductCardEntry = Entry<ProductCardSkeleton, undefined>;
+

@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
-// Types for Contentful-style image
 type ProductImage = {
   fields?: {
     file?: { url?: string };
@@ -17,6 +17,7 @@ type ProductFields = {
   productTitle: string;
   productPrice: string | number;
   productDescription: string;
+  slug: string;
 };
 
 type ProductCardData = {
@@ -31,7 +32,7 @@ interface ProductCardsProps {
 export default function ProductCards({ cardsData, gridView }: ProductCardsProps) {
   return (
     <div className="border-b pb-32 max-w-[1440px] mx-auto">
-      <div className={` grid pt-8 gap-y-6  ${gridView === 4 ? "grid-cols-4 pt-8 gap-y-6"  : "grid-cols-8" }`}>
+      <div className={` grid pt-8  ${gridView === 4 ? "grid-cols-4 pt-8 gap-y-6  gap-x-[2px] "  : "grid-cols-8 gap-y-2 gap-x-1" }`}>
         {cardsData.map((card, index) => {
           const images = [
             card.fields.productImage?.fields?.file?.url
@@ -63,7 +64,8 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
   const [, setSwipeDirection] = useState<"left" | "right" | null>(null);
   const startX = useRef<number>(0);
   const lastChangeTime = useRef<number>(0);
-  const cooldown = 500; // ms
+  const cooldown = 500; 
+  console.log("card===", card);
 
   const changeImage = (direction: "next" | "prev") => {
     if (images.length <= 1) return;
@@ -122,17 +124,18 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
   };
 
   return (
+    <Link href={ "/products/" + card.fields.slug}>
     <div
       className="cursor-pointer"
       onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="group relative overflow-hidden w-[353px] ">
+      <div className="group relative overflow-hidden  ">
         <div
           className={`flex transition-transform duration-500 ease-in-out`}
           style={{
-            transform: `translateX(-${imageIndex * 100}%)`,
+             transform: `translateX(-${imageIndex * 100}%)`,
           }}
         >
           {images.map((img, i) => (
@@ -142,7 +145,7 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
               alt={card.fields.productTitle}
               width={353}
               height={446}
-              className={`flex-shrink-0 ${gridView === 8 ? "w-[174px] h-[218px]" : ''}`}
+              className={`flex-shrink-0 w-[-webkit-fill-available] ${gridView === 8 ? "w-[175px] h-[218px]" : ''}`}
             />
           ))}
         </div>
@@ -171,5 +174,6 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
         <p>{card.fields.productDescription}</p>
       </div>
     </div>
+    </Link>
   );
 }

@@ -8,7 +8,7 @@ import Image from "next/image";
 import hamberger from "../../assets/hamberger.svg";
 import MenuBar from "../homepage/MenuBar";
 import Link from "next/link";
-import NavBarHoverModel from "./NavBarHoverModel";
+import NavBarHoverModel from "../NavBarHoverModel";
 import { NavbarTabsEntry } from "@/src/types/contentful";
 
 type Props = {
