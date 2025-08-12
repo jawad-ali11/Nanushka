@@ -12,6 +12,7 @@ import {
 } from "../types/contentful";
 import client from "@/contentful";
 import Footer from "../components/common/Footer";
+import Cookies from "../components/common/Cookies";
 
 export const metadata: Metadata = {
   title: "nanushka.com",
@@ -43,6 +44,7 @@ export default async function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer data={footerRes.items as FooterEntry[]} />
         </div>
+        <Cookies />
       </body>
     </html>
   );

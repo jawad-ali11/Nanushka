@@ -40,7 +40,7 @@ const Hero = ({ banner }: Props) => {
   return (
     <div className="relative cursor-pointer ">
       <Link href={"/collections/" + banner[0].fields.slug}>
-        <div className="   -top-[48px]  lgPlus:-top-[72px]  w-full">
+        <div className="   -top-[48px]  lgPlus:-top-[72px]  ">
           <Image
             src={imageUrl}
             alt={alt}
@@ -56,9 +56,9 @@ const Hero = ({ banner }: Props) => {
             className="block md:hidden"
           />
         </div>
-        <div className="flex px-6 absolute -top-5 md:-top-0   md:items-center h-full md:justify-start justify-center w-[100vh]    items-end">
+        <div className="flex px-6 absolute -top-5 md:-top-0   md:items-center h-full md:justify-start justify-center w-[-webkit-fill-available] md:w-[100vh]    items-end">
           {/* md:items-center md:justify-start md:h-[700px] justify-center items-center h-[1450px] */}
-          <p className="md:text-base  text-xs  text-center ">
+          <p className="md:text-base  text-xs  ">
             {typeof bannerText === "string" ? bannerText : ""}
           </p>
         </div>
