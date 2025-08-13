@@ -59,21 +59,7 @@ export interface Gallery {
 export type GallerySkeleton = EntrySkeletonType<Gallery>;
 export type GalleryEntry = Entry<GallerySkeleton>;
 
-export interface Footer {
-  refrence: SectionEntry[];
-}
-
-export type FooterSkeleton = EntrySkeletonType<Footer>;
-export type FooterEntry = Entry<FooterSkeleton>;
-
-export interface Section {
-  heading: string;
-  subTabs: Document;
-}
-
-export type SectionSkeleton = EntrySkeletonType<Section>;
-export type SectionEntry = Entry<SectionSkeleton>;
-
+import { Entry, EntrySkeletonType } from "contentful";
 
 
 
@@ -88,7 +74,7 @@ export interface WomensShopAllFields {
   description?: string;
   ctaText?: string;
   ctaLink?: string;
-  productCard?: ProductCard[]; 
+  productCard?: ProductCard[];
 }
 
 export interface WomensShopAllSkeleton extends EntrySkeletonType {
@@ -97,7 +83,6 @@ export interface WomensShopAllSkeleton extends EntrySkeletonType {
 }
 
 export type PageData = Entry<WomensShopAllSkeleton>;
-
 
 export interface ProductCardFields {
   productTitle: string; // Product Title
@@ -115,6 +100,35 @@ export interface ProductCardFields {
   image2?: Asset; // Image 2 (optional)
   image3?: Asset; // Image 3 (optional)
 }
-export type ProductCardSkeleton = EntrySkeletonType<ProductCardFields, "productCard">;
+export type ProductCardSkeleton = EntrySkeletonType<
+  ProductCardFields,
+  "productCard"
+>;
 export type ProductCardEntry = Entry<ProductCardSkeleton, undefined>;
 
+
+export interface AboutPageSkeleton {
+  contentTypeId: "aboutusPage"; 
+  fields: {
+    title: string;
+    desc: string;
+    heroImage: {
+      fields: {
+        title: string;
+        file: {
+          url: string;
+          details: {
+            image: {
+              width: number;
+              height: number;
+            };
+          };
+        };
+      };
+    }[];
+    anniversaryHeading: string;
+    anniversaryDescription: string;
+  };
+}
+
+ export type AboutPageEntry = Entry<AboutPageSkeleton>;
