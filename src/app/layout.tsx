@@ -5,8 +5,6 @@ import Navbar from "../components/common/Navbar";
 import {
   AnnouncementEntry,
   AnnouncementSkeleton,
-  FooterEntry,
-  FooterSkeleton,
   NavbarTabsEntry,
   NavbarTabsSkeleton,
 } from "../types/contentful";
@@ -31,10 +29,11 @@ export default async function RootLayout({
   const navRes = await client.getEntries<NavbarTabsSkeleton>({
     content_type: "headerMenu",
   });
-  const footerRes = await client.getEntries<FooterSkeleton>({
-    content_type: "footer",
+  const footerRes = await client.getEntries({
+    content_type: "mainTabsFooter",
     include: 3,
   });
+  console.log("footerRes", footerRes.items);
   return (
     <html lang="en">
       <body className="">
@@ -42,7 +41,7 @@ export default async function RootLayout({
         <div className="flex flex-col min-h-screen">
           <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
           <main className="flex-1">{children}</main>
-          <Footer data={footerRes.items as FooterEntry[]} />
+          <Footer data={footerRes.items} />
         </div>
         <Cookies />
       </body>

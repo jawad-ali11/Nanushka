@@ -4,10 +4,41 @@
 @font-face {
   font-family: 'ABC Arizona';
   src: url('../fonts/fonnts.com-ABCArizonaFlareVariable-Trial.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+  font-weight: 300 900;
+}
+@font-face {
+  font-family: 'Helvetica Neue LT Std';
+  src: url('../fonts/Helvetica\ Neue\ LT\ Std\ 27\ Ultra\ Light\ Condensed.otf') format('opentype');
 }
 
+@font-face {
+  font-family: 'Helvetica Neue LT Std';
+  src: url('../fonts/Helvetica\ Neue\ LT\ Std\ 65\ Medium.otf') format('opentype');
+  font-weight: 500;
+}
+@font-face {
+  font-family: 'Helvetica Neue LT Std';
+  src: url('../fonts/Helvetica\ Neue\ LT\ Std\ 35\ Thin.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Helvetica Neue LT Std';
+  src: url('../fonts/Helvetica\ Neue\ LT\ Std\ 43\ Light\ Extended.otf') format('opentype');
+  font-weight: 'regular';
+}
 body {
   font-family: 'ABC Arizona', sans-serif;
 }
+
+.spinner {
+  animation: rotator 1.4s linear infinite;
+}
+
+@keyframes rotator {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+

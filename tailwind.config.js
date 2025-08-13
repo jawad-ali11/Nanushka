@@ -9,7 +9,10 @@ module.exports = {
     extend: {
       screens: {
         'lgPlus': '1190px'
-      }
+      },
+      fontFamily: {
+        'helvetica-neue': ['Helvetica Neue LT Std', 'sans-serif'],
+      },
     },
   },
   plugins: [],
