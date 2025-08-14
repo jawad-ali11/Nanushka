@@ -18,7 +18,7 @@ const CountrySelect = () => {
         name="countryCode"
         value={selectedValue}
         onChange={handleChange}
-        className="appearance-none text-[11px] outline-none w-[90px]   cursor-pointer group-hover:underline underline-offset-[3px]"
+        className="appearance-none text-[11px] font-light outline-none w-[90px]   cursor-pointer group-hover:underline underline-offset-[3px]"
       >
         {data?.map((country, ind) => (
           <option

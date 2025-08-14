@@ -31,7 +31,7 @@ const NavBarHoverModel = ({
     imageSrc = navBarHoverImages[2];
   }
   return (
-    <div className="inset-0  bg-black  fixed   top-[72px]  bg-opacity-50">
+    <div className="inset-0  bg-black  fixed   top-[84px]  bg-opacity-50">
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0}}
@@ -46,7 +46,7 @@ const NavBarHoverModel = ({
             {dataForTab?.map((section, sectionIndex) => (
               <div key={sectionIndex}>
                 {/* Section Heading */}
-                <p className="text-[#1e1e20] text-[11px] mb-[10px]">
+                <p className="text-[#1e1e20] font-light text-[11px] mb-[10px]">
                   {section.heading}
                 </p>
 
@@ -62,7 +62,7 @@ const NavBarHoverModel = ({
                             key={`sec${sectionIndex}-col1-${ind}`}
                             //  onClick={() => setHoveredValue(false)}
                           >
-                            <p className="text-[#1e1e20] text-[11px] hover:underline underline-offset-2 cursor-pointer py-[5px]">
+                            <p className="text-[#1e1e20] font-light text-[11px] hover:underline underline-offset-2 cursor-pointer py-[5px]">
                               {val.value}
                             </p>
                           </Link>
@@ -79,7 +79,7 @@ const NavBarHoverModel = ({
                             href={`/collections${val.slug}`}
                             key={`sec${sectionIndex}-col2-${ind}`}
                           >
-                            <p className="text-[#1e1e20] text-[11px] hover:underline underline-offset-2 cursor-pointer py-[5px]">
+                            <p className="text-[#1e1e20] font-light text-[11px] hover:underline underline-offset-2 cursor-pointer py-[5px]">
                               {val.value}
                             </p>
                           </Link>

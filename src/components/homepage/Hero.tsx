@@ -58,7 +58,7 @@ const Hero = ({ banner }: Props) => {
         </div>
         <div className="flex px-6 absolute -top-5 md:-top-0   md:items-center h-full md:justify-start justify-center w-[-webkit-fill-available] md:w-[100vh]    items-end">
           {/* md:items-center md:justify-start md:h-[700px] justify-center items-center h-[1450px] */}
-          <p className="md:text-base  text-xs  ">
+          <p className="md:text-base font-light text-xs  ">
             {typeof bannerText === "string" ? bannerText : ""}
           </p>
         </div>

@@ -16,7 +16,7 @@ import Cookies from "../components/common/Cookies";
 
 export const metadata: Metadata = {
   title: "nanushka.com",
-  description: "A Next.js app for anuska.com",
+  description: "A Next.js app for nanuska.com",
 };
 
 
