@@ -8,9 +8,8 @@ import Preference from "./Preference";
 import { AnimatePresence, motion } from "framer-motion";
 interface Props {
   setIsOpen: (isOpen: boolean) => void;
-  isOpen: boolean;
 }
-const CookiesModel = ({isOpen, setIsOpen}:Props) => {
+const CookiesModel = ({setIsOpen}:Props) => {
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {

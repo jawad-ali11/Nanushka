@@ -7,6 +7,8 @@ import {
   AnnouncementSkeleton,
   NavbarTabsEntry,
   NavbarTabsSkeleton,
+  FooterEntry,
+  FooterSkeleton,
 } from "../types/contentful";
 import client from "@/contentful";
 import Footer from "../components/common/Footer";
@@ -16,6 +18,8 @@ export const metadata: Metadata = {
   title: "nanushka.com",
   description: "A Next.js app for anuska.com",
 };
+
+
 
 export default async function RootLayout({
   children,
@@ -29,11 +33,14 @@ export default async function RootLayout({
   const navRes = await client.getEntries<NavbarTabsSkeleton>({
     content_type: "headerMenu",
   });
-  const footerRes = await client.getEntries({
+  const footerRes = await client.getEntries<FooterSkeleton>({
     content_type: "mainTabsFooter",
     include: 3,
   });
-  console.log("footerRes", footerRes.items);
+   console.log("footerRes", footerRes.items);
+
+  
+
   return (
     <html lang="en">
       <body className="">
@@ -41,7 +48,7 @@ export default async function RootLayout({
         <div className="flex flex-col min-h-screen">
           <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
           <main className="flex-1">{children}</main>
-          <Footer data={footerRes.items} />
+          <Footer data={footerRes.items as FooterEntry[]} />
         </div>
         <Cookies />
       </body>

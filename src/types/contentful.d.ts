@@ -1,4 +1,3 @@
-import { Document } from "@contentful/rich-text-types";
 import { Asset, Entry, EntrySkeletonType } from "contentful";
 
 export interface AnnouncementFields {
@@ -61,9 +60,6 @@ export type GalleryEntry = Entry<GallerySkeleton>;
 
 import { Entry, EntrySkeletonType } from "contentful";
 
-
-
-
 export interface WomensShopAllFields {
   slug?: string;
   color?: string;
@@ -106,29 +102,29 @@ export type ProductCardSkeleton = EntrySkeletonType<
 >;
 export type ProductCardEntry = Entry<ProductCardSkeleton, undefined>;
 
+export interface AboutPageFields {
+  title: string;
+  desc: string;
+  heroImage: Asset["without-locales"],
+  anniversaryHeading: string;
+  anniversaryDescription: string;
+}
+export interface AboutPageSkeleton extends EntrySkeletonType {
+  fields: AboutPageFields;
+  contentTypeId: "aboutusPage";
+}
+export type AboutPageEntry = Entry<AboutPageSkeleton>;
 
-export interface AboutPageSkeleton {
-  contentTypeId: "aboutusPage"; 
-  fields: {
-    title: string;
-    desc: string;
-    heroImage: {
-      fields: {
-        title: string;
-        file: {
-          url: string;
-          details: {
-            image: {
-              width: number;
-              height: number;
-            };
-          };
-        };
-      };
-    }[];
-    anniversaryHeading: string;
-    anniversaryDescription: string;
-  };
+
+export interface FooterSubTab {
+  title: string;
+  slug: string;
 }
 
- export type AboutPageEntry = Entry<AboutPageSkeleton>;
+export interface FooterFields {
+  title: string;
+  subTabs: FooterSubTab[];
+}
+
+export type FooterSkeleton = EntrySkeletonType<FooterFields, "mainTabsFooter">;
+export type FooterEntry = Entry<FooterSkeleton>;

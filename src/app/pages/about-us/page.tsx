@@ -1,6 +1,6 @@
 import client from "@/contentful";
 import Index from "@/src/components/About/Index";
-import { AboutPageSkeleton } from "@/src/types/contentful";
+import {  AboutPageSkeleton } from "@/src/types/contentful";
 import React from "react";
 
 export default async function About() {

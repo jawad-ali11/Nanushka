@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { HiPlusSm } from "react-icons/hi";
 import { HiMinusSm } from "react-icons/hi";
 import Switch from "./common/Switch";
-import { div } from "framer-motion/client";
 interface Props {
   title: string;
   desc?: string;
