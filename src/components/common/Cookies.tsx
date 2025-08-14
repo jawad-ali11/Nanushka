@@ -7,7 +7,6 @@ import cancellCookiesImage from "../../assets/cancellCookies.svg";
 import CookiesModel from "../CookiesModel";
 const Cookies = () => {
   const [showText, setShowText] = useState(false);
-  const [toggleIcon, setToggleIcon] = useState(cookiesImage);
   const [isOpen, setIsOpen] = useState(false);
   return (
     <div className="">

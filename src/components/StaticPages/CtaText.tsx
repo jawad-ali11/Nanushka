@@ -1,4 +1,3 @@
-import { PageData } from "@/src/types/contentful";
 import React from "react";
 
 

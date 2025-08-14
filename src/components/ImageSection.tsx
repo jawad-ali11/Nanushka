@@ -22,7 +22,7 @@ interface Props {
   productData: ProductFields;
 }
 const ImageSection = ({ productData }: Props) => {
-  const [position, setPosition] = useState("fixed");
+  const [, setPosition] = useState("fixed");
   useEffect(() => {
       const handleScroll = () => {
         const scrollPosition = window.scrollY;
@@ -51,7 +51,7 @@ const ImageSection = ({ productData }: Props) => {
       : null,
   ].filter((url): url is string => Boolean(url));
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex,] = useState(0);
 
   return (
     <div className=" ">

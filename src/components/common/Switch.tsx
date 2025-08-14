@@ -10,7 +10,7 @@ const Switch = ({ defaultChecked = true }: Props) => {
       <input
         type="checkbox"
         checked={checked}
-        onChange={(e) => {
+        onChange={() => {
           setChecked((prev) => !prev);
         }}
        

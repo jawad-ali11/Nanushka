@@ -1,16 +1,11 @@
 import Image from "next/image";
 import React from "react";
 import anniversryImage from '../../assets/anniversryImage.png'
+import { AboutPageEntry } from "@/src/types/contentful";
 
-interface AnniversaryFields {
-  anniversaryHeading: string;
-  anniversaryDescription: string;
-}
 
 interface Props {
-  data: {
-    fields: AnniversaryFields;
-  }[];
+  data:AboutPageEntry[]
 }
 
 const AnniversarySection = ({ data }: Props) => {
@@ -19,10 +14,10 @@ const AnniversarySection = ({ data }: Props) => {
     <div className="mt-[60px] md:mt-[83px] border-b pb-12 md:pb-20 flex md:justify-center md:items-center flex-col">
       <div className=" md:w-[470px] pl-4">
         <h1 className=" text-[20px] md:text-[15px]  md:text-center font-light">
-          {data[0].fields.anniversaryHeading}
+          {typeof data[0].fields.anniversaryHeading === "string" ? data[0].fields.anniversaryHeading : ""}
         </h1>
         <p className="whitespace-pre-line w-[450px] font-light leading-[13.56px] py-4 md:py-[35px] md:text-center text-[11px]">
-          {data[0].fields.anniversaryDescription}
+          {typeof data[0].fields.anniversaryDescription === "string" ? data[0].fields.anniversaryDescription : ""}
         </p>
       </div>
 

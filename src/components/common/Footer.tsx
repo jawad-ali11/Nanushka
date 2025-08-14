@@ -3,9 +3,14 @@ import { IoMdInformationCircle } from "react-icons/io";
 import Form from "../common/Form";
 import CountrySelect from "../common/CountrySelect";
 import Link from "next/link";
+import { FooterEntry } from "@/src/types/contentful";
 
-const Footer = ({ data }) => {
-  //  console.log("Footer data", data[0].fields);
+interface FooterProps {
+  data: FooterEntry[];
+}
+
+const Footer = ({ data }: FooterProps) => {
+   console.log("Footer data", data[0].fields);
   return (
     <div className="px-6 pt-32 pb-16 flex gap-4 justify-between lg:flex-row flex-col">
       <div className="w-[25%]">
@@ -22,9 +27,7 @@ const Footer = ({ data }) => {
         <div className="text-[#1e1e20] text-[10px] pt-28 hidden  lg:flex">
           <p> © 2025,</p>
           <Link href={"/"}>
-            {" "}
             <p className="pl-1 hover:underline cursor-pointer underline-offset-[3px]">
-              {" "}
               Nanushka
             </p>
           </Link>
@@ -35,26 +38,26 @@ const Footer = ({ data }) => {
         {data.map((footerEntry) => (
           <div key={footerEntry.sys.id}>
             <h3 className="text-xs text-[#1e1e20] mb-5">
-              {footerEntry.fields.title}
+              {typeof footerEntry.fields.title === "string" ? footerEntry.fields.title : ""}
             </h3>
             <ul>
-              {footerEntry.fields.subTabs.map((subTab) => (
-                <li
-                  key={subTab.sys.id}
-                  className="text-[11px] text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]"
-                >
-                  <Link
-                    href={
-                      
-                      (subTab.fields.title === "Instagram")
-                        ? subTab.fields.slug
-                        : "/" + (subTab.fields.slug)
-                    }
+              {Array.isArray(footerEntry.fields.subTabs) &&
+                footerEntry.fields.subTabs.map((subTab) => (
+                  <li
+                    key={subTab.sys.id}
+                    className="text-[11px] text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]"
                   >
-                    {subTab.fields.title}
-                  </Link>
-                </li>
-              ))}
+                    <Link
+                      href={
+                        subTab.fields.title === "Instagram"
+                          ? subTab.fields.slug
+                          : "/" + subTab.fields.slug
+                      }
+                    >
+                      {subTab.fields.title}
+                    </Link>
+                  </li>
+                ))}
             </ul>
             <hr className="block lg:hidden mt-9 mb-5" />
           </div>
