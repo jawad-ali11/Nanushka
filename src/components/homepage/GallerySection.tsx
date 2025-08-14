@@ -33,7 +33,7 @@ const GallerySection = ({ images }: Props) => {
                 />
                 <p
                   key={ind}
-                  className="text-xs -mt-10 pl-3 pb-6 text-[#1D1D1F]"
+                  className="text-xs font-light -mt-10 pl-3 pb-6 text-[#1D1D1F]"
                 >
                   {typeof image.fields.title === "string"
                     ? image.fields.title
@@ -70,9 +70,9 @@ const GallerySection = ({ images }: Props) => {
                   }
                   width={1400}
                   height={700}
-                  className=" w-[-webkit-fill-available] h-[904px]"
+                  className=" w-[-webkit-fill-available] object-cover"
                 />
-                <div className="-mt-12 text-white pl-6 pb-6">
+                <div className="-mt-12 font-light text-white pl-6 pb-6">
                   <p>
                     {typeof image.fields.title === "string"
                       ? image.fields.title

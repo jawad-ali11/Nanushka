@@ -41,7 +41,7 @@ const Navbar = ({ mainTabs }: Props) => {
         scrolled ? " bg-white" : "bg-transparent"
       }`}
     >
-      <div className=" mx-3 lgPlus:mx-4 flex justify-between  items-center   py-1.5 lgPlus:py-[1px]">
+      <div className=" mx-3 lgPlus:ml-[22px] lgPlus:mr-[18px] flex justify-between  items-center   py-1.5 lgPlus:py-[1px]">
         <div className="lgPlus:flex gap-4  hidden  ">
           {mainTabs.map((tab, ind) => {
             return (
@@ -107,9 +107,9 @@ const Navbar = ({ mainTabs }: Props) => {
             className="cursor-pointer"
           />
         </div>
-        <div className="p-2   lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto lgPlus:h-auto">
+        <div className="p-2   lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto  ">
           <Link href={"/"}>
-            <Image src={logo} alt="logo" width={150.9} height={60} />
+            <Image src={logo} alt="logo" width={150.99} height={6} className="h-[26.36px]" />
           </Link>
         </div>
         <div className="flex  gap-6 -mt-1 lgPlus:pr-3 cursor-pointer">

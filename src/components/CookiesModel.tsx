@@ -8,6 +8,7 @@ import Preference from "./Preference";
 import { AnimatePresence, motion } from "framer-motion";
 interface Props {
   setIsOpen: (isOpen: boolean) => void;
+  isOpen?: boolean;
 }
 const CookiesModel = ({setIsOpen}:Props) => {
   useEffect(() => {

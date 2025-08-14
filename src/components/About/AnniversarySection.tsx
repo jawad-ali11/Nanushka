@@ -9,7 +9,6 @@ interface Props {
 }
 
 const AnniversarySection = ({ data }: Props) => {
-  console.log("AnniversarySection data", data);
   return (
     <div className="mt-[60px] md:mt-[83px] border-b pb-12 md:pb-20 flex md:justify-center md:items-center flex-col">
       <div className=" md:w-[470px] pl-4">

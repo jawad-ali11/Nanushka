@@ -15,16 +15,16 @@ const Footer = ({ data }: FooterProps) => {
     <div className="px-6 pt-32 pb-16 flex gap-4 justify-between lg:flex-row flex-col">
       <div className="w-[25%]">
         <div className="flex items-center gap-2 mb-9">
-          <p className="text-xs text-[#1e1e20]">Nanushka First Glance</p>
+          <p className="text-xs font-light text-[#1e1e20]">Nanushka First Glance</p>
           <IoMdInformationCircle className="text-[#1e1e20] mt-[1px] size-[13.54px]" />
         </div>
         <Form />
 
         <div className="flex gap-2 pt-16 lgPlus:pb-0 pb-8">
-          <p className="text-[11px] text-[#1e1e20]">Ship to:</p>
+          <p className="text-[11px] font-light text-[#1e1e20]">Ship to:</p>
           <CountrySelect />
         </div>
-        <div className="text-[#1e1e20] text-[10px] pt-28 hidden  lg:flex">
+        <div className="text-[#1e1e20] font-light text-[10px] pt-28 hidden  lg:flex">
           <p> © 2025,</p>
           <Link href={"/"}>
             <p className="pl-1 hover:underline cursor-pointer underline-offset-[3px]">
@@ -37,7 +37,7 @@ const Footer = ({ data }: FooterProps) => {
       <div className="grid grid-cols-1 lg:grid-cols-4 w-[75%]">
         {data.map((footerEntry) => (
           <div key={footerEntry.sys.id}>
-            <h3 className="text-xs text-[#1e1e20] mb-5">
+            <h3 className="text-xs font-light text-[#1e1e20] mb-5">
               {typeof footerEntry.fields.title === "string" ? footerEntry.fields.title : ""}
             </h3>
             <ul>
@@ -45,7 +45,7 @@ const Footer = ({ data }: FooterProps) => {
                 footerEntry.fields.subTabs.map((subTab) => (
                   <li
                     key={subTab.sys.id}
-                    className="text-[11px] text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]"
+                    className="text-[11px] font-light text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]"
                   >
                     <Link
                       href={
@@ -64,7 +64,7 @@ const Footer = ({ data }: FooterProps) => {
         ))}
       </div>
 
-      <div className="text-[#1e1e20] text-[10px] pt-16 flex gap-1 lg:hidden">
+      <div className="text-[#1e1e20] font-light text-[10px] pt-16 flex gap-1 lg:hidden">
         <p> © 2025, </p>
         <Link href={"/"}>
           <p className="pl-1 hover:underline cursor-pointer underline-offset-[3px]">
