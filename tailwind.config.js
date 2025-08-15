@@ -12,6 +12,7 @@ module.exports = {
       },
       fontFamily: {
         'helvetica-neue': ['Helvetica Neue LT Std', 'sans-serif'],
+        'lato': ['Lato', 'sans-serif'],
       },
     },
   },

@@ -1,17 +1,19 @@
-import React from "react";
+'use client'
+import React, { useState } from "react";
 import { IoMdInformationCircle } from "react-icons/io";
 import Form from "../common/Form";
 import CountrySelect from "../common/CountrySelect";
 import Link from "next/link";
 import { FooterEntry } from "@/src/types/contentful";
+import { usePathname } from "next/navigation";
 
 interface FooterProps {
   data: FooterEntry[];
 }
 
 const Footer = ({ data }: FooterProps) => {
-   console.log("Footer data", data[0].fields);
-  return (
+  const pathName = usePathname();
+    return (
     <div className="px-6 pt-32 pb-16 flex gap-4 justify-between lg:flex-row flex-col">
       <div className="w-[25%]">
         <div className="flex items-center gap-2 mb-9">
@@ -45,7 +47,7 @@ const Footer = ({ data }: FooterProps) => {
                 footerEntry.fields.subTabs.map((subTab) => (
                   <li
                     key={subTab.sys.id}
-                    className="text-[11px] font-light text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]"
+                    className={`${pathName === "/" + subTab.fields.slug ? "underline": "no-underline"} text-[11px] font-light text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]`}
                   >
                     <Link
                       href={
