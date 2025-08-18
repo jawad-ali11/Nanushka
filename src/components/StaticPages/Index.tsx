@@ -12,7 +12,7 @@ export default function Index({ pageData }: Props) {
   const [gridView, setGridView] = useState(4);
   const fields = pageData.fields as unknown as WomensShopAllFields;
   const [hideNavbar, setHideNavbar] = useState<boolean>(false);
-  const [top, setTop] = useState<string>("top-20");
+  const [top, setTop] = useState<string>("top-24");
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
@@ -24,7 +24,7 @@ export default function Index({ pageData }: Props) {
       } else {
         setHideNavbar(false);
       }
-      setTop(window.scrollY > 27 ? "top-[70px]" : "top-20");
+       setTop(window.scrollY > 27 ? "top-[74px]" : "top-24");
     };
 
     window.addEventListener("scroll", handleScroll);

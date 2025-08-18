@@ -8,35 +8,35 @@ export const women = [
       },
       {
         value: "Dresses",
-        slug: "/women-dresses",
+        slug: "",
       },
       {
         value: "Shirts & Blouses",
-        slug: "/women-shirts",
+        slug: "",
       },
       {
         value: "Tops",
-        slug: "/women-tops",
+        slug: "",
       },
       {
         value: "T-Shirts & Sweatshirts",
-        slug: "/women-t-shirts-and-sweatshirts",
+        slug: "",
       },
       {
         value: "Knitwear",
-        slug: "/womens-designer-sweaters-cardigans",
+        slug: "",
       },
       {
         value: "Skirts",
-        slug: "/women-skirt",
+        slug: "",
       },
       {
         value: "Trousers & Shorts",
-        slug: "/women-bottoms",
+        slug: "",
       },
       {
         value: "Denim",
-        slug: "/women-denim",
+        slug: "",
       },
       {
         value: "Jackets & Blazers",
@@ -69,27 +69,27 @@ export const women = [
     subHeadings: [
       {
         value: "New In",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Bags",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Shoes",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Sunglasses",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Small Leather Goods",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Soft Accessories",
-        slug: "/",
+        slug: "",
       },
       {
         value: "Shop All",
@@ -102,23 +102,23 @@ export const women = [
     subHeadings: [
       {
         value: "Pre-Fall 2025",
-        slug: "/sustainability",
+        slug: "",
       },
       {
         value: "RECRAFTED Capsule",
-        slug: "/sustainable-materials",
+        slug: "",
       },
       {
         value: "Sun Shop",
-        slug: "/circularity",
+        slug: "",
       },
       {
         value: "Nanushka Wardrobe",
-        slug: "/transparency",
+        slug: "",
       },
       {
         value: "Gifts",
-        slug: "/transparency",
+        slug: "",
       },
     ],
   },
@@ -128,33 +128,33 @@ export const men = [
   {
     heading: "Ready To Wear",
     subHeadings: [
-      { value: "Outerwear", slug: "/men-outerwear" },
-      { value: "Jackets & Blazers", slug: "/men-jackets-blazers" },
-      { value: "Knitwear", slug: "/men-knitwear" },
-      { value: "Tops", slug: "/men-tops" },
-      { value: "T-Shirts & Sweatshirts", slug: "/men-t-shirts-sweatshirts" },
-      { value: "Shirts", slug: "/men-shirts" },
-      { value: "Trousers & Shorts", slug: "/men-trousers-shorts" },
-      { value: "Shop All", slug: "/men-shop-all" },
+      { value: "Outerwear", slug: "" },
+      { value: "Jackets & Blazers", slug: "" },
+      { value: "Knitwear", slug: "" },
+      { value: "Tops", slug: "" },
+      { value: "T-Shirts & Sweatshirts", slug: "" },
+      { value: "Shirts", slug: "" },
+      { value: "Trousers & Shorts", slug: "" },
+      { value: "Shop All", slug: "" },
     ],
   },
   {
     heading: "Accessories",
     subHeadings: [
-      { value: "Bags", slug: "/men-bags" },
-      { value: "Sunglasses", slug: "/men-sunglasses" },
-      { value: "Scarves", slug: "/men-scarves" },
-      { value: "Shoes", slug: "/men-shoes" },
-      { value: "Small Leather Goods", slug: "/men-small-leather-goods" },
-      { value: "Soft Accessories", slug: "/men-soft-accessories" },
-      { value: "Shop All", slug: "/men-accessories-shop-all" },
+      { value: "Bags", slug: "" },
+      { value: "Sunglasses", slug: "" },
+      { value: "Scarves", slug: "" },
+      { value: "Shoes", slug: "" },
+      { value: "Small Leather Goods", slug: "" },
+      { value: "Soft Accessories", slug: "" },
+      { value: "Shop All", slug: "" },
     ],
   },
   {
     heading: "Collections",
     subHeadings: [
-      { value: "Sun Shop", slug: "/men-sun-shop" },
-      { value: "Gifts", slug: "/men-gifts" },
+      { value: "Sun Shop", slug: "" },
+      { value: "Gifts", slug: "" },
     ],
   },
 ];
@@ -164,14 +164,14 @@ export const cosmos = [
   {
     heading: "The Brand",
     subHeadings: [
-      { value: "About Us", slug: "/about-us" },
-      { value: "Our Ethos", slug: "/our-ethos" },
-      { value: "Store Locator", slug: "/store-locator" },
-      { value: "Nanushka Café", slug: "/nanushka-cafe" },
-      { value: "Lookbooks", slug: "/lookbooks" },
-      { value: "Nanushka Meets", slug: "/nanushka-meets" },
-      { value: "Book An Appointment", slug: "/book-an-appointment" },
-      { value: "Contact Us", slug: "/contact-us" },
+      { value: "About Us", slug: "" },
+      { value: "Our Ethos", slug: "" },
+      { value: "Store Locator", slug: "" },
+      { value: "Nanushka Café", slug: "" },
+      { value: "Lookbooks", slug: "" },
+      { value: "Nanushka Meets", slug: "" },
+      { value: "Book An Appointment", slug: "" },
+      { value: "Contact Us", slug: "" },
     ],
   },
 ];

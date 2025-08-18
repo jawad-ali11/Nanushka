@@ -1,10 +1,10 @@
 "use client";
-import Input from "@/src/components/common/Input";
 import React from "react";
 import Button from "../../../components/common/Button";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { RiErrorWarningFill } from "react-icons/ri";
 import CountryCodeSelect from "@/src/components/common/CountryCodeSelect";
+import Input from "@/src/components/common/Input";
 
 
 type Inputs = {
@@ -31,7 +31,7 @@ export default function Register() {
  
   return (
     <div className="flex justify-center border-b pb-32">
-      <div className="pt-16 ">
+      <div className="pt-20 ">
         <h3 className="text-[#1e1e20] text-center mb-[20px]">CREATE ACCOUNT</h3>
         {(errors.email || errors.password) && (
           <div>
@@ -105,12 +105,15 @@ export default function Register() {
           <Input
             type={"date"}
             width={"w-[430px]"}
+            placeholder="Date of Birth"
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("date")}
           />
 
-          <Input type="checkbox"/>
+          <Input type="checkbox" label={"*By clicking on 'Create', I consent to use of my data to receive by email, Nanushka news and offers and to the use of web tags to  measure my interaction with these communications. I can withdraw my consent at any time by using the unsubscribe mechanism present in   each newsletter sent. For more information on the processing of your data and your rights, you can consult our Privacy and Cookies    Notice."}
+           padding="pt-4  pb-5"
+           />
 
           <Button
             text={"Create"}
