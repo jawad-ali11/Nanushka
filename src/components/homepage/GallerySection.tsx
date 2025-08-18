@@ -72,7 +72,7 @@ const GallerySection = ({ images }: Props) => {
                   height={700}
                   className=" w-[-webkit-fill-available] object-cover"
                 />
-                <div className="-mt-12 font-light text-white pl-6 pb-6">
+                <div className="-mt-12 font-light tracking-[0.6px] text-white pl-6 pb-6">
                   <p>
                     {typeof image.fields.title === "string"
                       ? image.fields.title

@@ -31,7 +31,7 @@ interface ProductCardsProps {
 
 export default function ProductCards({ cardsData, gridView }: ProductCardsProps) {
   return (
-    <div className="border-b pb-32 max-w-[1440px] mx-auto">
+    <div className="border-b pb-32 z-10">
       <div className={` grid pt-8  ${gridView === 4 ? "grid-cols-4 pt-8 gap-y-6  gap-x-[2px] "  : "grid-cols-8 gap-y-2 gap-x-1" }`}>
         {cardsData.map((card, index) => {
           const images = [

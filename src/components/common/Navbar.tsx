@@ -10,6 +10,7 @@ import MenuBar from "../homepage/MenuBar";
 import Link from "next/link";
 import NavBarHoverModel from "../NavBarHoverModel";
 import { NavbarTabsEntry } from "@/src/types/contentful";
+import CartSideBar from "./CartSideBar";
 
 type Props = {
   mainTabs: NavbarTabsEntry[];
@@ -21,6 +22,7 @@ const Navbar = ({ mainTabs }: Props) => {
 
   const [scrolled, setScrolled] = useState(false);
   const [openSideBar, setOpenSideBar] = useState(false);
+  const [openCart, setOpenCart] = useState(false);
   const [top, setTop] = useState<string>("");
 
   useEffect(() => {
@@ -41,7 +43,7 @@ const Navbar = ({ mainTabs }: Props) => {
         scrolled ? " bg-white" : "bg-transparent"
       }`}
     >
-      <div className=" mx-3 lgPlus:ml-[22px] lgPlus:mr-[18px] flex justify-between  items-center   py-1.5 lgPlus:py-[1px]">
+      <div className=" mx-3 lgPlus:ml-[22px] lgPlus:mr-[18px] flex justify-between  items-center    lgPlus:pt-[1px] lgPlus:pb-[4px]">
         <div className="lgPlus:flex gap-4  hidden  ">
           {mainTabs.map((tab, ind) => {
             return (
@@ -109,7 +111,13 @@ const Navbar = ({ mainTabs }: Props) => {
         </div>
         <div className="p-2   lgPlus:-ml-[160px] cursor-pointer w-[129px] lgPlus:w-auto  ">
           <Link href={"/"}>
-            <Image src={logo} alt="logo" width={150.99} height={6} className="h-[26.36px]" />
+            <Image
+              src={logo}
+              alt="logo"
+              width={150.99}
+              height={6}
+              className="h-[26.36px]"
+            />
           </Link>
         </div>
         <div className="flex  gap-6 -mt-1 lgPlus:pr-3 cursor-pointer">
@@ -123,7 +131,9 @@ const Navbar = ({ mainTabs }: Props) => {
           <Link href={"/account/login"}>
             <Image src={account} alt="logo" width={12} height={10} />
           </Link>
-          <Image src={cart} alt="logo" width={12} height={15} />
+          <button onClick={() => setOpenCart(true)}>
+            <Image src={cart} alt="logo" width={12} height={15} />
+          </button>
         </div>
       </div>
 
@@ -132,13 +142,14 @@ const Navbar = ({ mainTabs }: Props) => {
           hoveredTab={hoveredValue}
           onMouseEnter={() => setIsHovering(true)}
           onMouseLeave={() => setIsHovering(false)}
-          //  setHoveredValue={setHoveredValue}
+          setHoveredValue={setHoveredValue}
         />
       )}
 
       {openSideBar && (
         <MenuBar setOpenSideBar={setOpenSideBar} data={mainTabs} />
       )}
+      {openCart && <CartSideBar setOpenCart={setOpenCart} />}
     </div>
   );
 };

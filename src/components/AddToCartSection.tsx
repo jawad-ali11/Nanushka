@@ -22,7 +22,7 @@ interface Props {
 const AddToCartSection = ({ productData }: Props) => {
   console.log("productData", productData);
   return (
-    <div className=" w-[400px]">
+    <div className=" font-light w-[400px]">
       <div className="flex justify-between text-[#1e1e20]">
         <h2 className="uppercase tracking-[0.6px]">
           {productData.productTitle}

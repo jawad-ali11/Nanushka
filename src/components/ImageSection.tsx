@@ -55,7 +55,7 @@ const ImageSection = ({ productData }: Props) => {
 
   return (
     <div className=" ">
-      {images.length > 1 && (
+      {/* {images.length > 1 && (
         <div className={`fixed top-[52%] flex flex-col gap-4`}>
           {images.map((_, i) => (
             <div
@@ -66,7 +66,7 @@ const ImageSection = ({ productData }: Props) => {
             />
           ))}
         </div>
-      )}
+      )} */}
 
       <div className="w-full   flex flex-col lg:gap-0 gap-4 ">
         {images.map((img, i) => (
