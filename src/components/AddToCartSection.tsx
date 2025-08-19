@@ -1,12 +1,20 @@
+"use client";
 import Image from "next/image";
 import React from "react";
 import fitPredictor from "../assets/fitPredictor.svg";
 import Button from "./common/Button";
-
+import { useAppDispatch } from "../store/store";
+import { addToCart } from "../store/slices/cartSlice";
+type ProductImage = {
+  fields?: {
+    file?: { url?: string };
+  };
+};
 type ProductFields = {
   productTitle: string;
   productPrice: string | number;
   productDescription: string;
+  productImage?: ProductImage;
   productColor?: string;
   descriptionHeading?: string;
   descriptionHeadingContent?: string;
@@ -14,13 +22,15 @@ type ProductFields = {
   materialsAndCareHeadingContent?: string;
   shippingDeliveryHeading?: string;
   shippingDeliveryHeadingContent?: string;
+  slug?: string
 };
 
 interface Props {
   productData: ProductFields;
 }
 const AddToCartSection = ({ productData }: Props) => {
-  console.log("productData", productData);
+  const dispatch = useAppDispatch();
+
   return (
     <div className=" font-light w-[400px]">
       <div className="flex justify-between text-[#1e1e20]">
@@ -79,6 +89,16 @@ const AddToCartSection = ({ productData }: Props) => {
           "text-[11px] bg-[#1e1e20] mt-10 text-white w-[398px] h-[45px]"
         }
         loadingEnabled={true}
+        onClick={() => {
+          dispatch(
+            addToCart({
+              productImage: productData.productImage,
+              productTitle: productData.productTitle,
+              productPrice: productData.productPrice,  
+              slug: productData.slug,
+            })
+          );
+        }}
       />
     </div>
   );

@@ -1,39 +1,61 @@
 "use client";
 import React, { useState } from "react";
-import rightArrow from "../assets/rightArrow.svg";
-import Image from "next/image";
 type Props = React.SelectHTMLAttributes<HTMLSelectElement> & {
   width?: string;
   border?: string;
   icon?: boolean;
-  options: string[];
+  quantity: number;
+  onChangeQuantity?: (qty: number) => void;
 };
-const SelectBox = ({ width, options, border, icon, ...rest }: Props) => {
-  const [value, setValue] = useState<string>("Categories");
+const SelectBox = ({
+  width,
+  quantity,
+  border,
+  icon,
+  onChangeQuantity,
+  ...rest
+}: Props) => {
+  const defaultValue = icon ? 1 : "Categories";
+  const [value, setValue] = useState<number | string>(defaultValue);
 
+  const optionCount = quantity < 5 ? 5 : quantity + 5;
+
+   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const newValue = icon ? Number(e.target.value) : e.target.value;
+    setValue(newValue);
+    if (icon && onChangeQuantity) {
+      onChangeQuantity(newValue as number);
+    }
+  }
   return (
-    <div className=" flex gap-6">
+    <div>
       <select
         {...rest}
         value={value}
-        onChange={(e) => setValue(e.target.value)}
-        className={` tracking-[0.6px] font-light text-[11px] ${border}  w-full appearance-none outline-none `}
+        // style={{'marginLeft' : '-6px'}}
+       onChange={handleChange}
+        className={` tracking-[0.6px] font-light text-[11px] ${border} ${
+          width || "w-full"
+        }  ${icon ? "appearance-auto " : "appearance-none"}   outline-none `}
       >
-        {options.map((opt, ind) => (
-          <option key={ind} value={opt.toLowerCase()}>
-            {opt}
-          </option>
-        ))}
+        {icon ? (
+          <>
+            {Array.from({ length: optionCount }, (_, i) => (
+              <option key={i} value={i + 1}>
+                Qty {i + 1}
+              </option>
+            ))}
+          </>
+        ) : (
+          <>
+            {["Categories", "Womenswear", "Menswear", "Both"]?.map((opt, i) => (
+              <option key={i} value={opt.toLowerCase()}>
+                {opt}
+              </option>
+            ))}
+          </>
+        )}
       </select>
-      {icon && (
-        <Image
-          src={rightArrow}
-          alt="icon"
-          width={6}
-          height={10}
-          className={` rotate-90`}
-        />
-      )}
     </div>
   );
 };

@@ -65,7 +65,7 @@ const Form = () => {
             width={"w-[148px]"}
             {...register("dob")}
           />
-          <SelectBox options={["Categories", "Womenswear", "Menswear", "Both"]} border={'border-b'} {...register("categories")} />
+          <SelectBox quantity={-1}  border={'border-b'} {...register("categories")} />
         </div>
 
         <Input
