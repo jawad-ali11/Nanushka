@@ -13,13 +13,12 @@ import {
 import client from "@/contentful";
 import Footer from "../components/common/Footer";
 import Cookies from "../components/common/Cookies";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: "nanushka.com",
   description: "A Next.js app for nanuska.com",
 };
-
-
 
 export default async function RootLayout({
   children,
@@ -37,20 +36,19 @@ export default async function RootLayout({
     content_type: "mainTabsFooter",
     include: 3,
   });
-   console.log("footerRes", footerRes.items);
-
-  
 
   return (
     <html lang="en">
       <body className="">
-        <Announcements title={announceRes.items as AnnouncementEntry[]} />
-        <div className="flex flex-col min-h-screen">
-          <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
-          <main className="flex-1">{children}</main>
-          <Footer data={footerRes.items as FooterEntry[]} />
-        </div>
-        <Cookies />
+        <Providers>
+          <Announcements title={announceRes.items as AnnouncementEntry[]} />
+          <div className="flex flex-col min-h-screen">
+            <Navbar mainTabs={navRes.items as NavbarTabsEntry[]} />
+            <main className="flex-1">{children}</main>
+            <Footer data={footerRes.items as FooterEntry[]} />
+          </div>
+          <Cookies />
+        </Providers>
       </body>
     </html>
   );

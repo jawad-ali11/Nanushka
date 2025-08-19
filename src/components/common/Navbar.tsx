@@ -11,6 +11,8 @@ import Link from "next/link";
 import NavBarHoverModel from "../NavBarHoverModel";
 import { NavbarTabsEntry } from "@/src/types/contentful";
 import CartSideBar from "./CartSideBar";
+import { useAppDispatch, useAppSelector } from "@/src/store/store";
+import { toggleCart } from "@/src/store/slices/cartSlice";
 
 type Props = {
   mainTabs: NavbarTabsEntry[];
@@ -22,8 +24,11 @@ const Navbar = ({ mainTabs }: Props) => {
 
   const [scrolled, setScrolled] = useState(false);
   const [openSideBar, setOpenSideBar] = useState(false);
-  const [openCart, setOpenCart] = useState(false);
   const [top, setTop] = useState<string>("");
+
+  const dispatch = useAppDispatch();
+  const isCartOpen = useAppSelector((state) => state.cart.isOpen);
+  const items = useAppSelector((state) => state.cart.items);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -131,8 +136,13 @@ const Navbar = ({ mainTabs }: Props) => {
           <Link href={"/account/login"}>
             <Image src={account} alt="logo" width={12} height={10} />
           </Link>
-          <button onClick={() => setOpenCart(true)}>
+          <button onClick={() => dispatch(toggleCart())}>
             <Image src={cart} alt="logo" width={12} height={15} />
+            {items.length > 0 && (
+              <p className="absolute top-[26px] right-[17.4px] px-[5.18px] py-[0.75] rounded-full bg-[#1e1e20] text-white text-[9px] text-center">
+                {items.length}
+              </p>
+            )}
           </button>
         </div>
       </div>
@@ -149,7 +159,7 @@ const Navbar = ({ mainTabs }: Props) => {
       {openSideBar && (
         <MenuBar setOpenSideBar={setOpenSideBar} data={mainTabs} />
       )}
-      {openCart && <CartSideBar setOpenCart={setOpenCart} />}
+      {isCartOpen && <CartSideBar />}
     </div>
   );
 };

@@ -15,14 +15,16 @@ const Button = ({ text, btnClassName, onClick, loadingEnabled }: Props) => {
     }
 
     if (onClick) {
-      await onClick();
-    }
-
-    if (loadingEnabled) {
-      setTimeout(() => setLoading(false), 1500);
+      setTimeout(() => {
+        onClick();
+        setLoading(false);
+      }, 1500);
+    } else {
+      if (loadingEnabled) {
+        setTimeout(() => setLoading(false), 1500);
+      }
     }
   };
-
   return (
     <div>
       <button
