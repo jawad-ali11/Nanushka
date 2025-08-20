@@ -64,8 +64,8 @@ const SelectColorModel = ({
                 padding="pt-0 "
                 checked={selectedFilters.includes(formatted)}
                 label={color.color}
-                style={{ backgroundColor: color.value }}
-                text={color.value === "#ffffff " ? "text-black" : "text-white"}
+                style={{ background: color.value }}
+                tickColor={color.value === "#ffffff " ? "text-black" : "text-white"}
                 cursor="cursor-pointer"
                 onChange={() => handleSelect(color.color)}
               />

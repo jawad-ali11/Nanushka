@@ -1,10 +1,10 @@
 "use client";
 import React from "react";
-import Button from "../../../components/common/Button";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { RiErrorWarningFill } from "react-icons/ri";
 import CountryCodeSelect from "@/src/components/common/CountryCodeSelect";
 import Input from "@/src/components/common/Input";
+import Button from "@/src/components/common/Button";
 
 
 type Inputs = {

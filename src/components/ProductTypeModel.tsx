@@ -64,6 +64,7 @@ const ProductTypeModel = ({
                 checked={selectedFilters.includes(formatted)}
                 padding="pt-0 "
                 label={val}
+                tickColor="text-black"
                 cursor="cursor-pointer"
                 onChange={() => handleSelect(val)}
               />

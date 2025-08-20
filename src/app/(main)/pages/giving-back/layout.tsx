@@ -1,7 +1,7 @@
 // app/pages/giving-back/layout.tsx
 import type { ReactNode } from 'react';
-import GivingBack from '../../../components/Layout/giving-back';
 import LayoutAbout from '@/src/components/About/layout';
+import GivingBack from '@/src/components/Layout/giving-back';
 export default function Layout({ children }: { children: ReactNode }) {
   return <GivingBack>
     <LayoutAbout>

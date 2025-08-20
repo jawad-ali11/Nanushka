@@ -9,36 +9,45 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   btnText?: string;
   padding?: string;
   placeholderSize?: string;
-  label?:string;
+  label?: string;
   error?: string;
-  checked?:boolean;
   style?: React.CSSProperties;
-  text?:string;
-  cursor?:string;
-
+  text?: string;
+  cursor?: string;
+  border?: string;
+  defaultChecked?: boolean;
+  labelClassName?: string;
+  tickColor?: string;
+  isErrorIcon?: boolean;
+  focus?: string;
 };
 const Input = ({
   type = "text",
   placeholder,
   width,
+  border,
   btnText,
   padding = "pb-1.5",
   placeholderSize = "placeholder:text-[11px]",
   label,
   error,
+  isErrorIcon = true,
   onChange,
   checked,
+  defaultChecked,
   style,
   text,
   cursor,
+  labelClassName,
+  tickColor,
+  focus,
   ...rest
 }: Props) => {
   const [date, setDate] = useState("");
-  
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, "");
+  const [ischecked, setIsChecked] = useState<boolean>(true);
+  const handleCustomDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/\D/g, ""); 
 
-    // Auto-insert slashes
     if (value.length > 2 && value.length <= 4) {
       value = value.slice(0, 2) + "/" + value.slice(2);
     } else if (value.length > 4) {
@@ -48,40 +57,76 @@ const Input = ({
 
     setDate(value);
   };
+  const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/\D/g, "");
+     if (value.length === 0) {
+    setDate("");
+    return;
+  }
+
+    if (value.length >= 2) {
+      let month = parseInt(value.slice(0, 2), 10);
+      if (month > 12) month = 12; 
+      value = month.toString().padStart(2, "0") + value.slice(2);
+    }
+
+    if (value.length > 2) {
+      value = value.slice(0, 2) + "/" + value.slice(2, 6);
+    }
+
+    setDate(value);
+  };
+
   return (
     <div>
       {type !== "checkbox" && (
-        <div className={`border-b ${padding} ${width}  flex justify-between`}>
+        <div
+          tabIndex={0}
+          className={`${border || "border-b"} ${focus || ""} ${error ? ' border-[#CE3764] border-2  ':  ""} } ${padding} ${width}  
+      flex justify-between`}
+        >
           <input
             {...rest}
             required
-            type={type === "date" ? "text" : type}
-            value={type === "date" ? date : rest.value}
+            type={type === "expiry" || type === "date" ? "text" : type}
+            value={type === "expiry" || type === "date" ? date : rest.value}
             placeholder={placeholder}
-            onChange={type === "date" ? handleChange : onChange}
+            onChange={
+              type === "expiry"
+                ? handleExpiryChange
+                : type === "date"
+                ? handleCustomDateChange
+                : onChange
+            }
             className={`${placeholderSize}  placeholder:tracking-[0.352px] w-full   outline-none focus:outline-none focus:ring-0 text-xs text-[#1e1e20]`}
           />
-          <button type="submit" className="text-[11px] pr-1">{btnText}</button>
+          <button type="submit" className="text-[11px] pr-1">
+            {btnText}
+          </button>
         </div>
       )}
       {type === "checkbox" && (
-        <div className={`flex justify-start gap-2 ${padding || 'pt-4 pb-5'}`}>
+        <div className={`flex justify-start gap-2 ${padding}`}>
           <div className="relative">
             <input
               type="checkbox"
-              checked={checked}
-              onChange={onChange}
+              checked={ischecked}
+              onChange={() => setIsChecked(!ischecked)}
               style={style}
-              className={` ${cursor}
+              className={` ${cursor}  ${
+                defaultChecked ? "bg-black rounded-sm" : "bg-white rounded-sm"
+              }
       peer
       appearance-none
       h-4 w-4
-      border-[0.5px] border-black  
+      border-[0.5px] border-black   
     `}
             />
             {/* Tick mark */}
             <svg
-              className={`pointer-events-none absolute  ${text}   top-[2px]   text-black hidden peer-checked:block`}
+              className={`pointer-events-none absolute  ${
+                tickColor || "text-white"
+              }   top-[2px]    hidden peer-checked:block`}
               fill="none"
               stroke="currentColor"
               strokeWidth="3"
@@ -95,7 +140,13 @@ const Input = ({
             </svg>
           </div>
 
-          <label className={`${cursor} text-[11px]  text-[#1e1e20] tracking-[0.6px] font-light w-[390px]`}>
+          <label
+            className={`${cursor} ${
+              labelClassName ||
+              "text-[11px] w-[390px] tracking-[0.6px] font-light"
+            }  text-[#1e1e20]   `}
+            onClick={() => setIsChecked(!ischecked)}
+          >
             {label}
           </label>
         </div>
@@ -103,8 +154,8 @@ const Input = ({
 
       {error && (
         <div className="flex items-center pt-1 gap-[3px]">
-          <RiErrorWarningFill className="size-[14.22px] text-red-500" />
-          <p className="text-xs text-[#1e1e20]">{error}</p>
+          <RiErrorWarningFill className={`${isErrorIcon ? 'block': 'hidden'} size-[14.22px] text-red-500`} />
+          <p className={`${isErrorIcon ? 'text-xs text-[#1e1e20]' : 'text-[13px] text-[#CE3764]'}`}>{error}</p>
         </div>
       )}
     </div>

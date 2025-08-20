@@ -61,6 +61,7 @@ const SelectSizeModel = ({
             <div key={ind} className="cursor-pointer">
               <Input
                 type="checkbox"
+                tickColor="text-black"
                 checked={selectedFilters.includes(formatted)}
                 padding="pt-0 "
                 label={val}
