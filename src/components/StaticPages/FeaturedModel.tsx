@@ -61,6 +61,7 @@ const FeaturedModel = ({ open, setIsOpen, selected, setSelected }: Props) => {
             type="checkbox"
             padding="pt-2"
             label={option}
+            tickColor="text-black"
             checked={selected === option}
             onChange={() => handleSelect(option)}
           />

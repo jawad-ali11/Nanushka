@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import SelectBox from "@/src/utils/SelectBox";
 import Button from "./Button";
 import { useAppDispatch, useAppSelector } from "@/src/store/store";
+
 import {
   closeCart,
   removeFromCart,
@@ -157,7 +158,7 @@ const CartSideBar = () => {
                     }
                     onClick={() => {
                        dispatch(closeCart())
-                       router.push("/" + "checkouts")
+                       router.push("/checkout")
                     }}
                   />
                 </div>

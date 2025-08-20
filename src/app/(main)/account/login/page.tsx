@@ -1,7 +1,7 @@
 "use client";
 import Input from "@/src/components/common/Input";
 import React from "react";
-import Button from "../../../components/common/Button";
+import Button from "../../../../components/common/Button";
 import { useRouter } from "next/navigation";
 
 export default function Login() {

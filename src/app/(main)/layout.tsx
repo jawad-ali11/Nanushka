@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./global.css";
-import Announcements from "../components/common/Announcements";
-import Navbar from "../components/common/Navbar";
+import Announcements from "../../components/common/Announcements";
+import Navbar from "../../components/common/Navbar";
 import {
   AnnouncementEntry,
   AnnouncementSkeleton,
@@ -9,10 +9,10 @@ import {
   NavbarTabsSkeleton,
   FooterEntry,
   FooterSkeleton,
-} from "../types/contentful";
+} from "../../types/contentful";
 import client from "@/contentful";
-import Footer from "../components/common/Footer";
-import Cookies from "../components/common/Cookies";
+import Footer from "../../components/common/Footer";
+import Cookies from "../../components/common/Cookies";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {

@@ -4,9 +4,9 @@ import {
   BannerSkeleton,
   GalleryEntry,
   GallerySkeleton,
-} from "../types/contentful";
-import Hero from "../components/homepage/Hero";
-import GallerySection from "../components/homepage/GallerySection";
+} from "../../types/contentful";
+import Hero from "../../components/homepage/Hero";
+import GallerySection from "../../components/homepage/GallerySection";
 
 export default async function Home() {
   const bannerRes = await client.getEntries<BannerSkeleton>({

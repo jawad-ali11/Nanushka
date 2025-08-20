@@ -25,7 +25,7 @@ export const colors=[
     },
       {
         color:"Multicolor ",
-        value: ""
+        value: "linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%)"
     },
       {
         color:" Nude",
