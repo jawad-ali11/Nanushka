@@ -4,7 +4,7 @@ import React from "react";
 import CountryCodeSelect from "../common/CountryCodeSelect";
 import Input from "../common/Input";
 
-const Delivery = ({ title }: { title?: string }) => {
+const Delivery = ({ title, prefix }: { title?: string; prefix?: string }) => {
   const {
     register,
     trigger,
@@ -19,146 +19,133 @@ const Delivery = ({ title }: { title?: string }) => {
         </h1>
       )}
 
-      <form action="" autoComplete="off">
-        <CountryCodeSelect
-          {...register("country")}
-          isCountryName={true}
-          style="border border-[#dedede] bg-white py-[15px] px-[10px]  transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+      <CountryCodeSelect
+        {...register(`${prefix}_country`)}
+        isCountryName={true}
+        style="border border-[#dedede] bg-white py-[15px] px-[10px]  transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+      />
+      <div className="grid sm:grid-cols-2 gap-[13px] pt-3">
+        <Input
+          type={"text"}
+          placeholder="First name"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+          {...register(`${prefix}_firstName`, {
+            required: "Enter a first name",
+            onBlur: () => trigger(`${prefix}_firstName`),
+            onChange: () => clearErrors(`${prefix}_firstName`),
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_firstName`]?.message as string}
         />
-        <div className="grid grid-cols-2 gap-[13px] pt-3">
-          <Input
-            type={"text"}
-            placeholder="First name"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-            {...register("firstName", {
-              required: "Enter a first name",
-              onBlur: () => trigger("firstName"),
-              onChange: () => clearErrors("firstName"),
-            })}
-            isErrorIcon={false}
-            error={errors.firstName?.message as string}
-          />
-          <Input
-            type={"text"}
-            placeholder="Last name"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-            {...register("lastName", {
-              required: "Enter a last name",
-              onBlur: () => trigger("lastName"),
-              onChange: () => clearErrors("lastName"),
-            })}
-            isErrorIcon={false}
-            error={errors.lastName?.message as string}
-          />
-        </div>
+        <Input
+          type={"text"}
+          placeholder="Last name"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+          {...register(`${prefix}_lastName`, {
+            required: "Enter a last name",
+            onBlur: () => trigger(`${prefix}_lastName`),
+            onChange: () => clearErrors(`${prefix}_lastName`),
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_lastName`]?.message as string}
+        />
+      </div>
 
-        <div className="pt-3">
-          <Input
-            type={"text"}
-            placeholder="Address, street name, building number"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            {...register("address", {
-              required: "Enter an address",
-              onBlur: () => trigger("address"),
-              onChange: () => clearErrors("address"),
-            })}
-            isErrorIcon={false}
-            error={errors.address?.message as string}
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-          />
-        </div>
+      <div className="pt-3">
+        <Input
+          type={"text"}
+          placeholder="Address, street name, building number"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          {...register(`${prefix}_address`, {
+            required: "Enter an address",
+            onBlur: () => trigger(`${prefix}_address`),
+            onChange: () => clearErrors(`${prefix}_address`),
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_address`]?.message as string}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+        />
+      </div>
 
-        <div className="pt-3">
-          <Input
-            type={"text"}
-            placeholder="Apartment, suite, etc. (optional)"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            {...register("apartment")}
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-          />
-        </div>
+      <div className="pt-3">
+        <Input
+          type={"text"}
+          placeholder="Apartment, suite, etc. (optional)"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          {...register(`${prefix}_apartment`)}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+        />
+      </div>
 
-        <div className="grid grid-cols-2 gap-[13px] pt-3">
-          <Input
-            type={"text"}
-            placeholder="City"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            {...register("city", {
-              required: "Enter a city",
-              onBlur: () => trigger("city"),
-              onChange: () => clearErrors("city"),
-            })}
-            isErrorIcon={false}
-            error={errors.city?.message as string}
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-          />
-          <Input
-            type={"text"}
-            placeholder="Postal code"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            {...register("postalcode", {
-              required: "Enter a ZIP / postal code",
-              onBlur: () => trigger("postalcode"),
-              onChange: () => clearErrors("postalcode"),
-            })}
-            isErrorIcon={false}
-            error={errors.postalcode?.message as string}
-            focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-          />
-        </div>
+      <div className="grid sm:grid-cols-2 gap-[13px] pt-3">
+        <Input
+          type={"text"}
+          placeholder="City"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          {...register(`${prefix}_city`, {
+            required: "Enter a city",
+            onBlur: () => trigger(`${prefix}_city`),
+            onChange: () => clearErrors(`${prefix}_city`),
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_city`]?.message as string}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+        />
+        <Input
+          type={"text"}
+          placeholder="Postal code"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          {...register(`${prefix}_postalcode`, {
+            required: "Enter a ZIP / postal code",
+            onBlur: () => trigger(`${prefix}_postalcode`),
+            onChange: () => clearErrors(`${prefix}_postalcode`),
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_postalcode`]?.message as string}
+          focus="bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+        />
+      </div>
 
-        <div className="pt-3">
-          <Input
-            type={"text"}
-            placeholder="Phone"
-            border="border border-[#dedede]"
-            padding={"py-[14.5px] pl-[10px]"}
-            placeholderSize={
-              "placeholder:text-[13px] placeholder:text-[#767676]"
-            }
-            {...register("phone", {
-              required: "Enter a phone number",
-              pattern: {
-                value: /^[0-9]{7,15}$/, // allows 7 to 15 digits
-                message: "Enter a valid phone number",
-              },
-              onBlur: () => trigger("phone"),
-              onChange: () => clearErrors("phone"),
-            })}
-            isErrorIcon={false}
-            error={errors.phone?.message as string}
-            focus={
-              "bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
-            }
-          />
-        </div>
-      </form>
+      <div className="pt-3">
+        <Input
+          type={"phone"}
+          placeholder="Phone"
+          border="border border-[#dedede]"
+          padding={"py-[14.5px] pl-[10px]"}
+          placeholderSize={"placeholder:text-[13px] placeholder:text-[#767676]"}
+          {...register(`${prefix}_phone`, {
+            required: "Enter a phone number",
+            pattern: {
+              value: /^[0-9]{7,15}$/,
+              message: "Enter a valid phone number",
+            },
+            onBlur: () => trigger(`${prefix}_phone`),
+            onChange: (e) => {
+              e.target.value = e.target.value.replace(/\D/g, "");
+              clearErrors(`${prefix}_phone`);
+            },
+          })}
+          isErrorIcon={false}
+          error={errors[`${prefix}_phone`]?.message as string}
+          focus={
+            "bg-white transition-colors duration-300 focus-within:border-[#1e1e20] focus-within:border-2"
+          }
+        />
+      </div>
     </div>
   );
 };

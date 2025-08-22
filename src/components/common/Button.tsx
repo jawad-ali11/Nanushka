@@ -28,7 +28,7 @@ const Button = ({ text, btnClassName, onClick, loadingEnabled }: Props) => {
   return (
     <div>
       <button
-        type="button"
+        type="submit"
         className={`${btnClassName} ${
           loading ? "bg-opacity-60" : ""
         } flex justify-center items-center`}

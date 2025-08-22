@@ -95,6 +95,7 @@ const AddToCartSection = ({ productData }: Props) => {
               productImage: productData.productImage,
               productTitle: productData.productTitle,
               productPrice: productData.productPrice,  
+              productDesc: productData.productDescription,
               slug: productData.slug,
             })
           );

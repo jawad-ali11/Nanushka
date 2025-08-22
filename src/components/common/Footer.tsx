@@ -62,7 +62,7 @@ const Footer = ({ data }: FooterProps) => {
                       } text-[11px] tracking-[0.352px] font-light text-[#1e1e20] mb-3 hover:underline underline-offset-[3px]`}
                     >
                       {hasContent ? (
-                        <Link href={`${subTab.fields.slug}`}>
+                        <Link href={`/${subTab.fields.slug}`}>
                           {subTab.fields.title}
                         </Link>
                       ) : (

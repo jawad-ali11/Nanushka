@@ -97,7 +97,7 @@ const BillingAddress = () => {
 
       {selected === 'differentAddress' && (
         <div className="bg-[#f4f4f4] border border-[#dedede] px-[13px] pt-3 pb-3">
-            <Delivery/>
+            <Delivery prefix="billing"/>
         </div>
       )}
     </div>

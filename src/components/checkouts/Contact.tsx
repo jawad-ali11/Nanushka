@@ -4,6 +4,7 @@ import React from "react";
 import Input from "../common/Input";
 import Link from "next/link";
 
+
 const Contact = () => {
   const {
     register,
@@ -13,6 +14,7 @@ const Contact = () => {
   } = useFormContext();
   return (
     <div>
+     
       <div className="flex  justify-between">
         <h1 className="text-[19px] font-bold text-black">CONTACT</h1>
         <Link href={"/account/login"}>
