@@ -13,6 +13,7 @@ interface Product {
   productImage?: ProductImage;
   productTitle: string;
   productPrice: string | number;
+  productDesc: string;
   slug?: string;
   Quantity: number;
   

@@ -31,7 +31,7 @@ const CountryCodeSelect = ({ style, isCountryName }: Props) => {
         alt="right arrow"
         width={5}
         height={10}
-        className="rotate-90 mr-1"
+        className="rotate-90 mr-1 "
       />
     </div>
   );

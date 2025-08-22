@@ -157,6 +157,7 @@ const CartSideBar = () => {
                       "bg-[#1e1e20]  tracking-[0.6px] text-white text-[11px]  py-[14.25px] w-[402px] mt-[10px]"
                     }
                     onClick={() => {
+                       localStorage.setItem("cartItems", JSON.stringify(items));
                        dispatch(closeCart())
                        router.push("/checkout")
                     }}

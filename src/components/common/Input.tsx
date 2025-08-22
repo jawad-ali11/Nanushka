@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { RiErrorWarningFill } from "react-icons/ri";
 
+
 type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   type?: string;
   placeholder?: string;
@@ -46,7 +47,7 @@ const Input = ({
   const [date, setDate] = useState("");
   const [ischecked, setIsChecked] = useState<boolean>(true);
   const handleCustomDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, ""); 
+    let value = e.target.value.replace(/\D/g, "");
 
     if (value.length > 2 && value.length <= 4) {
       value = value.slice(0, 2) + "/" + value.slice(2);
@@ -59,14 +60,14 @@ const Input = ({
   };
   const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value.replace(/\D/g, "");
-     if (value.length === 0) {
-    setDate("");
-    return;
-  }
+    if (value.length === 0) {
+      setDate("");
+      return;
+    }
 
     if (value.length >= 2) {
       let month = parseInt(value.slice(0, 2), 10);
-      if (month > 12) month = 12; 
+      if (month > 12) month = 12;
       value = month.toString().padStart(2, "0") + value.slice(2);
     }
 
@@ -82,7 +83,13 @@ const Input = ({
       {type !== "checkbox" && (
         <div
           tabIndex={0}
-          className={`${border || "border-b"} ${focus || ""} ${error ? ' border-[#CE3764] border-2  ':  ""} } ${padding} ${width}  
+          className={` ${
+            error
+              ? " border-[#CE3764] bg-white border-2   "
+              : border || "border-b"
+          } 
+           ${padding} ${width} 
+           ${!error ? focus || "" : ""} 
       flex justify-between`}
         >
           <input
@@ -110,8 +117,14 @@ const Input = ({
           <div className="relative">
             <input
               type="checkbox"
-              checked={ischecked}
-              onChange={() => setIsChecked(!ischecked)}
+              checked={checked !== undefined ? checked : ischecked}
+              onChange={(e) => {
+                if (onChange) {
+                  onChange(e); // let parent handle it
+                } else {
+                  setIsChecked(!ischecked); // internal fallback
+                }
+              }}
               style={style}
               className={` ${cursor}  ${
                 defaultChecked ? "bg-black rounded-sm" : "bg-white rounded-sm"
@@ -154,8 +167,20 @@ const Input = ({
 
       {error && (
         <div className="flex items-center pt-1 gap-[3px]">
-          <RiErrorWarningFill className={`${isErrorIcon ? 'block': 'hidden'} size-[14.22px] text-red-500`} />
-          <p className={`${isErrorIcon ? 'text-xs text-[#1e1e20]' : 'text-[13px] text-[#CE3764]'}`}>{error}</p>
+          <RiErrorWarningFill
+            className={`${
+              isErrorIcon ? "block" : "hidden"
+            } size-[14.22px] text-red-500`}
+          />
+          <p
+            className={`${
+              isErrorIcon
+                ? "text-xs text-[#1e1e20]"
+                : "text-[13px] text-[#CE3764]"
+            }`}
+          >
+            {error}
+          </p>
         </div>
       )}
     </div>

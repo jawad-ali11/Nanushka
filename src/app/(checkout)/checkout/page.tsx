@@ -1,36 +1,66 @@
 "use client";
 import { useForm, FormProvider } from "react-hook-form";
-
 import BillingAddress from "@/src/components/checkouts/BillingAddress";
 import Contact from "@/src/components/checkouts/Contact";
 import Delivery from "@/src/components/checkouts/Delivery";
-import Payment from "@/src/components/checkouts/Payment";
 import PayNowSection from "@/src/components/checkouts/PayNowSection";
 import ShippingMethod from "@/src/components/checkouts/ShippingMethod";
+import OrderSummary from "@/src/components/checkouts/OrderSummary";
+import { useRouter } from "next/navigation";
+import { error } from "console";
+import LogoBar from "@/src/components/checkouts/LogoBar";
+import PriceBar from "@/src/components/checkouts/PriceBar";
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const methods = useForm({
     mode: "onTouched",
   });
-  const onSubmit = () => {
-    console.log("Form submitted:");
+  const { reset } = methods;
+
+  const submitCheckout = async () => {
+    const cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
+
+    try {
+      const res = await fetch("/api/stripe-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cartItems }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        router.push(data.url); // redirect to Stripe checkout
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const onSubmit = async () => {
+    await submitCheckout();
+    reset();
   };
   return (
     <FormProvider {...methods}>
-      <form onSubmit={methods.handleSubmit(onSubmit)}>
-        <div className="flex bg-[#f9f9f9] pb-10 justify-center max-w-[1440px]">
-          <div className="w-[560px] pl-[27px] pr-7 border-r pt-[32px] ">
+      <form
+        onSubmit={methods.handleSubmit(onSubmit)}
+        autoComplete="off"
+        className="bg-[#f9f9f9]"
+      >
+        <div className="flex flex-col items-center mdPlus:items-start mdPlus:flex-row  justify-center mx-auto max-w-[1440px]">
+          <div className="block w-full mdPlus:hidden">
+            <LogoBar />
+            <PriceBar />
+          </div>
+          <div className="w-full sm:w-[580px] mdPlus:w-[570px] p-5 mdPlus:pl-[30px] mdPlus:pr-[33px] mdPlus:border-r pb-8 border-[#dedede] mdPlus:pt-[32px]  ">
             <Contact />
-            <Delivery title="Delivery" />
+            <Delivery title="Delivery" prefix="shipping" />
             <ShippingMethod />
-            <Payment />
+            {/* <Payment /> */}
             <BillingAddress />
             <PayNowSection />
           </div>
-          <div className="w-[480px] h-screen ">
-            {/* <button type="submit" className="bg-black text-white px-4 py-2">
-              Submit
-            </button> */}
+          <div className="w-[480px] hidden mdPlus:block p-[35px] h-screen sticky top-0">
+            <OrderSummary />
           </div>
         </div>
       </form>

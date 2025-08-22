@@ -8,7 +8,8 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        'lgPlus': '1190px'
+        'lgPlus': '1190px',
+        'mdPlus': '990px'
       },
       fontFamily: {
         'helvetica-neue': ['Helvetica Neue LT Std', 'sans-serif'],
