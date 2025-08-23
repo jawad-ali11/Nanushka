@@ -14,6 +14,7 @@ import client from "@/contentful";
 import Footer from "../../components/common/Footer";
 import Cookies from "../../components/common/Cookies";
 import { Providers } from "./providers";
+import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "nanushka.com",
@@ -48,6 +49,7 @@ export default async function RootLayout({
             <Footer data={footerRes.items as FooterEntry[]} />
           </div>
           <Cookies />
+          <Toaster position="top-right" reverseOrder={false} />
         </Providers>
       </body>
     </html>

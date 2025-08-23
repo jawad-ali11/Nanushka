@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import React, { useLayoutEffect, useState } from "react";
 import Input from "../common/Input";
 import Button from "../common/Button";
@@ -61,6 +60,7 @@ const OrderSummary = () => {
         />
         <Button
           text="Apply"
+          type="button"
           btnClassName={`${
             discountCode
               ? "bg-[#1e1e20] transition duration-300 text-white"

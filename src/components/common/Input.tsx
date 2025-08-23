@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import { RiErrorWarningFill } from "react-icons/ri";
 
-
 type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   type?: string;
   placeholder?: string;
@@ -13,7 +12,6 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
   error?: string;
   style?: React.CSSProperties;
-  text?: string;
   cursor?: string;
   border?: string;
   defaultChecked?: boolean;
@@ -21,6 +19,7 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
   tickColor?: string;
   isErrorIcon?: boolean;
   focus?: string;
+  isRedBorder?: boolean;
 };
 const Input = ({
   type = "text",
@@ -28,7 +27,8 @@ const Input = ({
   width,
   border,
   btnText,
-  padding = "pb-1.5",
+  isRedBorder = true,
+  padding,
   placeholderSize = "placeholder:text-[11px]",
   label,
   error,
@@ -37,7 +37,6 @@ const Input = ({
   checked,
   defaultChecked,
   style,
-  text,
   cursor,
   labelClassName,
   tickColor,
@@ -84,7 +83,7 @@ const Input = ({
         <div
           tabIndex={0}
           className={` ${
-            error
+            error && isRedBorder
               ? " border-[#CE3764] bg-white border-2   "
               : border || "border-b"
           } 
@@ -94,7 +93,6 @@ const Input = ({
         >
           <input
             {...rest}
-            required
             type={type === "expiry" || type === "date" ? "text" : type}
             value={type === "expiry" || type === "date" ? date : rest.value}
             placeholder={placeholder}

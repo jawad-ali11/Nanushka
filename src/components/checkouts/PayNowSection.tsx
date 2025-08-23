@@ -7,8 +7,6 @@ import dropDown from "../../assets/dropDown.svg";
 import dropup from "../../assets/dropup.svg";
 import CartAllPoducts from "./CartAllPoducts";
 import OrderSummary from "./OrderSummary";
-import { motion, AnimatePresence } from "framer-motion";
-
 
 const PayNowSection = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -32,7 +30,10 @@ const PayNowSection = () => {
         <div className="w-full sm:w-[580px] pb-7">
           <div className="flex  justify-between  items-center ">
             <div>
-              <p className="sm:text-[19px] text-base font-bold uppercase"> Order summary</p>
+              <p className="sm:text-[19px] text-base font-bold uppercase">
+                {" "}
+                Order summary
+              </p>
             </div>
             <div className="flex " onClick={handleClick}>
               <p className="text-[13px] mr-[9px]  text-[#1e1e20] ">
@@ -57,6 +58,7 @@ const PayNowSection = () => {
 
       <Button
         text="Pay now"
+        type="submit"
         btnClassName="bg-[#1e1e20]  text-white text-[13px] w-full py-[9px]"
       />
 
