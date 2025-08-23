@@ -164,7 +164,7 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
         )}
       </div>
 
-      <div className={`text-[11px] text-[#1e1e20] px-6 pt-3 ${gridView === 8 ? "hidden" : "block"}`}>
+      <div className={`text-[11px] font-light tracking-[0.352px] text-[#1e1e20] px-6 pt-3 ${gridView === 8 ? "hidden" : "block"}`}>
         <div className="flex justify-between pb-[2px]">
           <p className="hover:underline underline-offset-2 uppercase">
             {card.fields.productTitle}

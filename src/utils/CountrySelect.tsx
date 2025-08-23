@@ -9,9 +9,6 @@ const CountrySelect = () => {
   const data = CountryList.getAll();
   const [open, setOpen] = useState<boolean>(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedValue(e.target.value);
-  };
   return (
     <div className="">
       <div

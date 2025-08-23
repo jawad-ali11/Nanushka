@@ -1,4 +1,4 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import rightArrow from "../../assets/rightArrow.svg";
 import CountryList from "country-list-with-dial-code-and-flag";
 import Image from "next/image";
@@ -6,12 +6,13 @@ type Props = {
   style?: string;
   isCountryName?: boolean;
 };
-const CountryCodeSelect = ({ style, isCountryName }: Props) => {
+const CountryCodeSelect =   ({ style, isCountryName, ...rest }: Props) => {
+
   const data = CountryList.getAll();
   return (
     <div tabIndex={0} className={` ${style || "border-b pt-8 pb-2"}   flex  `}>
       <select
-        name="countryCode"
+      {...rest}
         className="appearance-none outline-none text-xs w-full"
       >
         {data?.map((country, ind) => (
@@ -35,6 +36,8 @@ const CountryCodeSelect = ({ style, isCountryName }: Props) => {
       />
     </div>
   );
-};
+}
+
+CountryCodeSelect.displayName = "CountryCodeSelect";
 
 export default CountryCodeSelect;

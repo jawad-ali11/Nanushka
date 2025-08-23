@@ -7,9 +7,10 @@ import PayNowSection from "@/src/components/checkouts/PayNowSection";
 import ShippingMethod from "@/src/components/checkouts/ShippingMethod";
 import OrderSummary from "@/src/components/checkouts/OrderSummary";
 import { useRouter } from "next/navigation";
-import { error } from "console";
 import LogoBar from "@/src/components/checkouts/LogoBar";
 import PriceBar from "@/src/components/checkouts/PriceBar";
+import { requireAuth } from "@/src/utils/auth";
+import toast from "react-hot-toast";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -19,6 +20,11 @@ export default function CheckoutPage() {
   const { reset } = methods;
 
   const submitCheckout = async () => {
+    if (!requireAuth()) {
+      toast.error("Please login before checking out.");
+      router.push("/account/login");
+      return;
+    }
     const cartItems = JSON.parse(localStorage.getItem("cartItems") || "[]");
 
     try {
@@ -29,7 +35,7 @@ export default function CheckoutPage() {
       });
       const data = await res.json();
       if (data.url) {
-        router.push(data.url); // redirect to Stripe checkout
+        router.push(data.url);
       }
     } catch (error) {
       console.error(error);
@@ -43,7 +49,6 @@ export default function CheckoutPage() {
     <FormProvider {...methods}>
       <form
         onSubmit={methods.handleSubmit(onSubmit)}
-        autoComplete="off"
         className="bg-[#f9f9f9]"
       >
         <div className="flex flex-col items-center mdPlus:items-start mdPlus:flex-row  justify-center mx-auto max-w-[1440px]">
