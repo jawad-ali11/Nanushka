@@ -6,13 +6,15 @@ type Props = {
   style?: string;
   isCountryName?: boolean;
 };
-const CountryCodeSelect =   ({ style, isCountryName, ...rest }: Props) => {
+const CountryCodeSelect = forwardRef<HTMLSelectElement, Props>(
+  ({ style, isCountryName, ...rest }: Props, ref) => {
 
   const data = CountryList.getAll();
   return (
     <div tabIndex={0} className={` ${style || "border-b pt-8 pb-2"}   flex  `}>
       <select
-      {...rest}
+        ref={ref}
+        {...rest}
         className="appearance-none outline-none text-xs w-full"
       >
         {data?.map((country, ind) => (
@@ -37,7 +39,7 @@ const CountryCodeSelect =   ({ style, isCountryName, ...rest }: Props) => {
     </div>
   );
 }
-
+)
 CountryCodeSelect.displayName = "CountryCodeSelect";
 
 export default CountryCodeSelect;
