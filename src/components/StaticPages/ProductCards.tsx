@@ -65,7 +65,6 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
   const startX = useRef<number>(0);
   const lastChangeTime = useRef<number>(0);
   const cooldown = 500; 
-  console.log("card===", card);
 
   const changeImage = (direction: "next" | "prev") => {
     if (images.length <= 1) return;
