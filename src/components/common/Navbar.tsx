@@ -48,7 +48,7 @@ const Navbar = ({ mainTabs }: Props) => {
         scrolled ? " bg-white" : "bg-transparent"
       }`}
     >
-      <div className=" mx-3 lgPlus:ml-[22px] lgPlus:mr-[18px] flex justify-between  items-center    lgPlus:pt-[1px] lgPlus:pb-[4px]">
+      <div className=" mx-3 lgPlus:ml-[22px] lgPlus:mr-[18px] flex justify-between  items-center    lgPlus:pt-[1px] pb-1">
         <div className="lgPlus:flex gap-4  hidden  ">
           {mainTabs.map((tab, ind) => {
             return (

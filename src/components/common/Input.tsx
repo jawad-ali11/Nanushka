@@ -125,7 +125,7 @@ const Input = ({
               }}
               style={style}
               className={` ${cursor}  ${
-                defaultChecked ? "bg-black rounded-sm" : "bg-white rounded-sm"
+                defaultChecked ? "bg-black" : "bg-white"
               }
       peer
       appearance-none

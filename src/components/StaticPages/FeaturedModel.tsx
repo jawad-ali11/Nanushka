@@ -3,13 +3,16 @@ import { useEffect, useRef } from "react";
 import Input from "../common/Input";
 
 type Props = {
-  open: boolean[];
-  setIsOpen: (value: boolean[]) => void;
+  open?: boolean[];
+  setIsOpen?: (value: boolean[]) => void;
   selected: string;
   setSelected: (value: string) => void;
+  position?: string;
+  sideBarIsOpen?: boolean;
+  setSideBarIsOpen?: (value: boolean) => void;
 };
 
-const FeaturedModel = ({ open, setIsOpen, selected, setSelected }: Props) => {
+const FeaturedModel = ({ open, setIsOpen, selected, setSelected, position, sideBarIsOpen, setSideBarIsOpen }: Props) => {
   const options = [
     "Featured",
     "Best selling",
@@ -23,9 +26,12 @@ const FeaturedModel = ({ open, setIsOpen, selected, setSelected }: Props) => {
 
   const handleSelect = (option: string) => {
     setSelected(option === selected ? "" : option);
-    const hideModel = [...open];
+    const hideModel = [...(open ?? [])];
+    if(sideBarIsOpen){
+      setSideBarIsOpen && setSideBarIsOpen(false);
+    }
     hideModel[3] = false;
-    setIsOpen(hideModel);
+    if (setIsOpen) setIsOpen(hideModel);
   };
 
   useEffect(() => {
@@ -34,9 +40,10 @@ const FeaturedModel = ({ open, setIsOpen, selected, setSelected }: Props) => {
         modalRef.current &&
         !modalRef.current.contains(event.target as Node)
       ) {
-        const hideModel = [...open];
+        const hideModel = [...(open ?? [])];
         hideModel[3] = false;
-        setIsOpen(hideModel);
+        if (setIsOpen) setIsOpen(hideModel);
+        if (setSideBarIsOpen) setSideBarIsOpen(false);
       }
     };
 
@@ -51,7 +58,7 @@ const FeaturedModel = ({ open, setIsOpen, selected, setSelected }: Props) => {
 
       <div
         ref={modalRef}
-        className="absolute bg-white  px-5 pb-7 w-[155px] right-0 top-24 font-ligh text-[#1e1e20] tracking-[0.6px]"
+        className={`absolute bg-white  px-5 pb-7 w-[155px]  ${position || 'right-0 top-24'}  font-ligh text-[#1e1e20] tracking-[0.6px]`}
       >
         <h2 className="text-[13px] ">Sort</h2>
 

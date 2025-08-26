@@ -24,7 +24,7 @@ export default function Index({ pageData }: Props) {
       } else {
         setHideNavbar(false);
       }
-       setTop(window.scrollY > 27 ? "top-[74px]" : "top-24");
+       setTop(window.scrollY > 27 ? "top-12 lgPlus:top-[74px]" : "top-24");
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -44,6 +44,8 @@ export default function Index({ pageData }: Props) {
           setGridView={setGridView}
         />
       </div>
+
+      
       <CtaText
         ctaText={typeof fields.ctaText === "string" ? fields.ctaText : ""}
         description={

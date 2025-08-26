@@ -54,14 +54,14 @@ export default function Login() {
   const [showForgotModal, setShowForgotModal] = useState(false);
 
   return (
-    <div className="flex justify-center border-b pb-32">
-      <div className="pt-16 ">
+    <div className=" flex justify-center border-b pb-20 sm:pb-28 md:pb-32">
+      <div className="  pt-24 md:pt-16 ">
         <h3 className="text-[#1e1e20] text-center mb-6">LOGIN</h3>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Input
             type={"email"}
             placeholder={"Email"}
-            width={"w-[400px]"}
+            width={"w-[300px] sm:w-[400px]"}
             padding={"pt-3 pb-3"}
             placeholderSize={"placeholder:text-xs"}
             {...register("email", { required: "Email is required" })}
@@ -70,8 +70,8 @@ export default function Login() {
           <Input
             type={"password"}
             placeholder={"Password"}
-            width={"w-[400px]"}
-            padding={"pt-8 pb-[7px]"}
+            width={"w-[300px]  sm:w-[400px]"}
+            padding={"pt-8  pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("password", { required: "Password is required" })}
             error={errors.password?.message}

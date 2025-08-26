@@ -14,8 +14,8 @@ interface FooterProps {
 const Footer = ({ data }: FooterProps) => {
   const pathName = usePathname();
   return (
-    <div className="px-6 pt-32 pb-16 flex gap-10 justify-between   lg:flex-row flex-col">
-      <div className="w-[330px]">
+    <div className="px-3 sm:px-6 pt-32 pb-16 flex gap-10 justify-between   lg:flex-row flex-col">
+      <div className="w-[300px] pr-3 sm:pr-12 sm:w-[330px]">
         <div className="flex items-center gap-2 mb-9">
           <p className="text-xs font-light text-[#1e1e20]">
             Nanushka First Glance
@@ -40,7 +40,7 @@ const Footer = ({ data }: FooterProps) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4  w-[900px]">
+      <div className="grid grid-cols-1 lg:grid-cols-4 lg:w-[900px]">
         {data.map((footerEntry) => (
           <div key={footerEntry.sys.id}>
             <h3 className="text-xs font-light text-[#1e1e20] tracking-[0.352px] mb-5">
