@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 
@@ -9,7 +10,7 @@ type Props = {
 const CtaText = ({  ctaText, description, ctaLink }: Props) => {
   return (
     <div>
-      <p className="text-[#1e1e20] font-light tracking-[0.352px] text-[11px] text-center  pt-[80px] pb-9">
+      <p className="text-[#1e1e20] font-light tracking-[0.352px] text-[11px] text-center px-4  pt-[80px] pb-9">
         {typeof description === "string" ? description : ""}
       </p>
 
@@ -17,10 +18,11 @@ const CtaText = ({  ctaText, description, ctaLink }: Props) => {
         <p className="text-[#1e1e20] font-light tracking-[0.352px] text-[11px] text-center w-[560px]">
           {typeof ctaText === "string" ? ctaText : ""}{" "}
           {ctaLink && (
+            <Link href={`/collections/${ctaLink}`}>
             <span className="underline underline-offset-[3px] cursor-pointer hover:no-underline">
               here
             </span>
-            
+            </Link>
           )}
           .
         </p>

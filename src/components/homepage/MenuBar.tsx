@@ -1,9 +1,12 @@
 import Image from "next/image";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import cancell from "../../assets/cancell.svg";
 import rightArrow from "../../assets/rightArrow.svg";
+
 import { motion, AnimatePresence } from "framer-motion";
 import { NavbarTabsEntry } from "@/src/types/contentful";
+import Link from "next/link";
+import SubTabsForSmallScreens from "./SubTabsForSmallScreens";
 
 type Props = {
   setOpenSideBar: React.Dispatch<React.SetStateAction<boolean>>;
@@ -18,6 +21,7 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
       document.body.style.overflow = "";
     };
   }, []);
+  const [activeTabIndex, setActiveTabIndex] = useState<number | null>(null);
   return (
     <AnimatePresence>
       <motion.div
@@ -32,7 +36,7 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: -600, opacity: 0 }}
           transition={{ type: "tween", duration: 0.3 }}
-          className=" px-4 pt-4 h-screen w-[500px] bg-white"
+          className="relative px-4 pt-4 h-screen overflow-hidden w-[500px] bg-white"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex justify-end">
@@ -40,21 +44,38 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
               <Image src={cancell} alt="cancel" width={12} height={12} />
             </button>
           </div>
-          <div className="pt-10">
+          <div className="pt-6">
             {data.map((tab, ind) => {
+              const isFirst = ind === 0 && tab.fields.slug;
+
               return (
                 <div
                   key={ind}
                   className="flex items-center justify-between cursor-pointer"
+                  onClick={() => setActiveTabIndex(ind)}
                 >
-                  <p className="text-base text-black   py-4 ">
-                    {typeof tab.fields.mainTab === "string"
-                      ? tab.fields.mainTab
-                      : ""}
-                  </p>
+                  {isFirst ? (
+                    <Link
+                      href={`/collections/${tab.fields.slug}`}
+                      onClick={() => setOpenSideBar(false)}
+                    >
+                      <p className="text-base text-black  font-light py-4 ">
+                        {typeof tab.fields.mainTab === "string"
+                          ? tab.fields.mainTab
+                          : ""}
+                      </p>
+                    </Link>
+                  ) : (
+                    <p className="text-base text-black  font-light py-4 ">
+                      {typeof tab.fields.mainTab === "string"
+                        ? tab.fields.mainTab
+                        : ""}
+                    </p>
+                  )}
+
                   <Image
                     src={rightArrow}
-                    alt="rigt arrow"
+                    alt="right arrow"
                     width={6}
                     height={10}
                     className={`${
@@ -68,6 +89,10 @@ const MenuBar = ({ setOpenSideBar, data }: Props) => {
               );
             })}
           </div>
+          {activeTabIndex !== null && activeTabIndex !== 0 && (
+            <SubTabsForSmallScreens closeMainSidebar={setOpenSideBar} setActiveTabIndex={setActiveTabIndex} activeTabIndex={activeTabIndex} data={data}  />
+          )}
+
         </motion.div>
       </motion.div>
     </AnimatePresence>

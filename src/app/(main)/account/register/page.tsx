@@ -65,9 +65,9 @@ export default function Register() {
   };
 
   return (
-    <div className="flex justify-center border-b pb-32">
-      <div className="pt-20 ">
-        <h3 className="text-[#1e1e20] text-center mb-[20px]">CREATE ACCOUNT</h3>
+    <div className="px-12 sm:flex   sm:justify-center border-b pb-20 sm:pb-28 md:pb-32">
+      <div className="pt-24  md:pt-20 ">
+        <h3 className="text-[#1e1e20] text-center mb-10 sm:mb-7">CREATE ACCOUNT</h3>
         {(errors.email || errors.password) && (
           <div>
             <div className="flex items-center -ml-[3px] gap-[3px]">
@@ -85,14 +85,14 @@ export default function Register() {
           <Input
             type={"text"}
             placeholder={"First name"}
-            width={"w-[430px]"}
+            width={" sm:w-[430px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("firstName")}
           />
-          <Input
+         <Input
             type={"text"}
             placeholder={"Last name"}
-            width={"w-[430px]"}
+            width={"sm:w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("lastName")}
@@ -100,7 +100,7 @@ export default function Register() {
           <Input
             type={"email"}
             placeholder={"Email"}
-            width={"w-[430px]"}
+            width={"sm:w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("email", {
@@ -116,7 +116,7 @@ export default function Register() {
           <Input
             type={"password"}
             placeholder={"Password"}
-            width={"w-[430px]"}
+            width={"sm:w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("password", {
@@ -133,7 +133,7 @@ export default function Register() {
           <Input
             type={"text"}
             placeholder={"Phone number"}
-            width={"w-[430px]"}
+            width={"sm:w-[430px]"}
             padding={"pt-8 pb-[7px]"}
             placeholderSize={"placeholder:text-xs"}
             {...register("phoneNumber", {
@@ -160,7 +160,7 @@ export default function Register() {
             text={loading ? "Creating..." : "Create"}
             btnClassName="bg-[#1e1e20] text-white text-[11px] mt-4 w-full py-[14.26px] "
           />
-        </form>
+        </form> 
       </div>
     </div>
   );

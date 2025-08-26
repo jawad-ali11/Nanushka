@@ -8,6 +8,9 @@ import FeaturedModel from "./FeaturedModel";
 import SelectColorModel from "../SelectColorModel";
 import SelectSizeModel from "../SelectSizeModel";
 import ProductTypeModel from "../ProductTypeModel";
+import ViewFilterModel from "./ViewFilterModel";
+import filter from "../../assets/filter.svg";
+import FiltersSideBar from "./FiltersSideBar";
 type Props = {
   pageData: PageData;
   gridView: number;
@@ -41,15 +44,18 @@ const HeaderFilter = ({ pageData, gridView, setGridView }: Props) => {
   const [selected, setSelected] = useState<string>("Featured");
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [open, setIsOpen] = useState<boolean[]>([false, false, false, false]);
+  const [isViewFilter, setIsViewFilter] = useState<boolean>(false);
+  const [viewFilterValue, setViewFilterValue] = useState<string>("View: 2");
+  const [filterSideBar, setFilterSideBar] = useState<boolean>(false);
 
   const handleToggle = (index: number) => {
     setIsOpen((prev) => prev.map((item, i) => (i === index ? !item : item)));
   };
 
   return (
-    <div className="px-7 ">
-      <div className="border-t  pt-3  pb-4  flex items-center   justify-between    font-light  ">
-        <div className="flex  items-center  w-[520px]">
+    <div className="px-4 md:px-7 ">
+      <div className="lg:border-t  pt-3  pb-4  flex items-center justify-center  md:justify-between    font-light  ">
+        <div className="hidden md:flex  items-center  w-[520px]">
           <div
             onClick={() => handleToggle(0)}
             className="text-[#1e1e20] group w-[70px] text-[11px]  flex  cursor-pointer"
@@ -139,11 +145,11 @@ const HeaderFilter = ({ pageData, gridView, setGridView }: Props) => {
           </div>
         </div>
 
-        <div className="w-[300px]">
+        <div className=" md:w-[300px]">
           <p className="text-[#1e1e20] text-center tracking-[0.6px]">{title}</p>
         </div>
 
-        <div className="flex gap-12 w-[550px] justify-end ">
+        <div className="hidden md:flex gap-12 w-[550px] justify-end ">
           <div className="text-[11px] flex gap-2 text-[#1e1e20]">
             <p>View:</p>
             <button
@@ -180,6 +186,48 @@ const HeaderFilter = ({ pageData, gridView, setGridView }: Props) => {
           </div>
         </div>
       </div>
+
+      <div className="flex justify-between md:hidden w-full pb-4">
+        <div
+          className="text-[#1e1e20] cursor-pointer  group text-[11px] flex  items-center "
+          onClick={() => setFilterSideBar(!filterSideBar)}
+        >
+          <Image src={filter} alt="filter" width={12} height={9} />
+          <p className="tracking-[0.352px] pl-2 font-light">Filter</p>
+        </div>
+        <div
+          className="text-[#1e1e20] cursor-pointer  group text-[11px] flex items-center "
+          onClick={() => setIsViewFilter(!isViewFilter)}
+        >
+          <p className=" tracking-[0.352px] font-light pr-2">
+            {viewFilterValue}{" "}
+          </p>
+          <Image
+            src={rightArrow}
+            alt="drop down arrow"
+            width={5}
+            height={10}
+            className="rotate-90"
+          />
+        </div>
+      </div>
+
+      {filterSideBar && (
+        <FiltersSideBar
+          openFiltersSideBar={filterSideBar}
+          setOpenFiltersSideBar={setFilterSideBar}
+          selectedFilters={selectedFilters}
+          setSelectedFilters={setSelectedFilters}
+        />
+      )}
+      {isViewFilter && (
+        <ViewFilterModel
+          selected={viewFilterValue}
+          setSelected={setViewFilterValue}
+          open={isViewFilter}
+          setOpen={setIsViewFilter}
+        />
+      )}
       {open[3] && (
         <FeaturedModel
           selected={selected}
@@ -214,7 +262,7 @@ const HeaderFilter = ({ pageData, gridView, setGridView }: Props) => {
       )}
 
       {selectedFilters.length > 0 && (
-        <div className="flex gap-5 pt-2 pb-2">
+        <div className="md:flex gap-5 pt-2 pb-2 hidden">
           <div className="flex gap-2">
             {selectedFilters.map((val, i) => (
               <div

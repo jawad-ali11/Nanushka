@@ -32,7 +32,7 @@ interface ProductCardsProps {
 export default function ProductCards({ cardsData, gridView }: ProductCardsProps) {
   return (
     <div className="border-b pb-32 z-10">
-      <div className={` grid pt-8  ${gridView === 4 ? "grid-cols-4 pt-8 gap-y-6  gap-x-[2px] "  : "grid-cols-8 gap-y-2 gap-x-1" }`}>
+      <div className={` grid pt-8 grid-cols-2  mdPlus:grid-cols-4  ${gridView === 4 ? "mdPlus:grid-cols-4 pt-8 gap-y-6  gap-x-[2px] "  : "mdPlus:grid-cols-8 gap-y-2 gap-x-1" }`}>
         {cardsData.map((card, index) => {
           const images = [
             card.fields.productImage?.fields?.file?.url
@@ -65,7 +65,6 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
   const startX = useRef<number>(0);
   const lastChangeTime = useRef<number>(0);
   const cooldown = 500; 
-  console.log("card===", card);
 
   const changeImage = (direction: "next" | "prev") => {
     if (images.length <= 1) return;
@@ -164,7 +163,7 @@ function ProductCard({ card, images, gridView }: ProductCardProps) {
         )}
       </div>
 
-      <div className={`text-[11px] font-light tracking-[0.352px] text-[#1e1e20] px-6 pt-3 ${gridView === 8 ? "hidden" : "block"}`}>
+      <div className={`text-[11px] font-light tracking-[0.352px] text-[#1e1e20] sm:px-6 px-3 pt-2 sm:pt-3 ${gridView === 8 ? "hidden" : "block"}`}>
         <div className="flex justify-between pb-[2px]">
           <p className="hover:underline underline-offset-2 uppercase">
             {card.fields.productTitle}
